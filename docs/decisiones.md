@@ -81,6 +81,12 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - La búsqueda de claves del comprobador del equipo no está en esa lista: se hace antes de cada commit, no en GitHub.
 - Solo tiene permiso para leer el código y no usa claves. Las acciones oficiales van fijadas por su identificador: checkout 7.0.1 y setup-node 7.2.0, consultadas el 2026-12-26.
 
+## Tarea de datos en GitHub
+
+- `.github/workflows/datos.yml` descarga las convocatorias, compila la web y la revisa con `tests/web-real`. No publica nada ni usa claves.
+- Se lanza a mano. La ejecución diaria se activará cuando responda Open Data Euskadi o se decida qué hacer sin respuesta; la publicación, cuando esté Cloudflare y probada la vuelta atrás.
+- `tests/web-real` no está en `comprobaciones.json` porque necesita datos recién descargados.
+
 ## Pendiente de comprobar
 
 - Las tareas programadas de GitHub solo se ejecutan desde la rama predeterminada, pueden retrasarse y, en repositorios públicos, se desactivan tras 60 días sin actividad. Hay que decidir la rama predeterminada y montar una alerta externa.
