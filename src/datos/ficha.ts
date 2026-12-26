@@ -23,6 +23,7 @@ const esquemaFicha = z.object({
   title: texto,
   vacancies: texto,
   endDate: texto,
+  organizer: texto,
   group: texto,
   linguistic_profile: texto,
   qualification: texto,
@@ -41,6 +42,17 @@ export function leerFicha(bytes: Uint8Array) {
     .partial()
     .parse(documento);
   return esquemaFicha.parse(rrhh ?? gazteaukeraIndexableRRHHPosition);
+}
+
+/**
+ * En Gazteaukera, una ficha sin plazo ni organismo solo trae un título que no es el de su página:
+ * las 12 que había el 2026-12-26 llevaban a otra cosa.
+ */
+export function soloTraeTitulo(plaza: Plaza, bytes: Uint8Array): boolean {
+  if (plaza.fuentes[0]?.fuente !== 'gazteaukera' || plaza.fin !== null || plaza.organismo)
+    return false;
+  const f = leerFicha(bytes);
+  return aFechaIso(f.endDate.trim()) === null && aTexto(f.organizer) === '';
 }
 
 /** Completa la plaza con su ficha, que es lo que se ve al abrir el enlace: si difieren, manda ella. */

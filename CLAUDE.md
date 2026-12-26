@@ -15,7 +15,7 @@ Las reglas generales están en `/etc/claude-code/CLAUDE.md`.
 
 ## Reglas propias
 
-- Un requisito o un plazo dudoso nunca oculta una plaza: se muestra como «sin confirmar».
+- Un requisito o un plazo dudoso nunca oculta una plaza: se muestra como «sin confirmar». Única excepción: las fichas de Gazteaukera que solo traen título.
 - Toda plaza enlaza a su fuente oficial.
 - Los datos descargados son texto sin validar: no se inserta su HTML en la página.
 - La interfaz está en castellano y euskera. El euskera lo revisa una persona que lo domine.

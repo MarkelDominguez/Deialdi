@@ -36,7 +36,7 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - Reúne dos orígenes. Las fichas del **IVAP** revisadas traen titulación y perfil de euskera, como texto. Las de **Gazteaukera** no traen requisitos en los datos abiertos; sus páginas web, sí.
 - El catálogo de la Administración Autonómica se descarta: 5 registros, el último de 2018.
 - Hay plazas repetidas con plazos distintos. Se unirán, se mostrará el plazo más temprano y se avisará de la diferencia.
-- Medido el 2026-12-26: 9.353 registros desde 2013 y 145 con el plazo abierto. Tras quitar las de fuera y unir repetidas quedan 107.
+- Medido el 2026-12-26: 9.353 registros desde 2013 y 145 con el plazo abierto. Tras quitar las de fuera y unir repetidas quedan 95.
 
 ### Reglas al preparar los datos
 
@@ -47,6 +47,8 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - **Sin plazo:** se muestran si se publicaron en el último año o no se sabe cuándo. Las más antiguas se quitan: hay fichas de 2013 que nunca tuvieron plazo.
 - **Freno:** no se genera nada si el catálogo trae menos de 5.000 registros, si más del 2 % tiene un formato inesperado o si falla más del 25 % de las fichas consultadas.
 - **Título, cantidad y plazo:** se toman de la ficha de cada plaza. En Gazteaukera, el título del catálogo era de otra plaza o de otra cantidad en 68 de 98 fichas (2026-12-26). Si su ficha no se puede leer, la plaza sale con el «título sin confirmar».
+- **Fichas que solo traen título:** en Gazteaukera se quitan si no hay plazo ni organismo, y `npm run datos` dice cuántas. Las 12 que había el 2026-12-26 llevaban a otra cosa: 11 ya cerradas y una que no era un empleo. Es una excepción, aprobada por Markel, a la regla de no ocultar plazas dudosas.
+- **Contraste con las páginas (2026-12-26):** se abrieron las 133 enlazadas. Sin esas 12, las 121 restantes coinciden en puesto, organismo y plazo. Dos se contradicen a sí mismas (Legazpi y Valle de Trápaga): se dejan con su enlace.
 - **Cantidades distintas:** al unir una pareja vale la del IVAP. Hay un caso: traductores de la Diputación de Bizkaia, 4 en el IVAP y 5 en Gazteaukera, que incluye una reservada.
 - No hay fecha de examen ni listas en las fichas revisadas: quedan fuera de la primera versión.
 

@@ -167,6 +167,48 @@ describe('fichas detalladas', () => {
   });
 });
 
+describe('fichas de Gazteaukera que solo traen título', () => {
+  const vacio = { rrhhStartDate: '', rrhhEndDate: '', rrhhSponsor: '' };
+  const reciente = 'empleo_publico_1792655174975'; // Octubre de 2026
+
+  it('las quita y avisa de cuántas son', async () => {
+    const { plazas, avisos } = await ejecutar([
+      enGazteaukera('normal'),
+      enGazteaukera(reciente, vacio),
+    ]).resultado;
+    expect(plazas.map((p) => p.id)).toEqual(['gazteaukera-normal']);
+    expect(avisos).toEqual(['Fichas de Gazteaukera quitadas por traer solo el título: 1']);
+  });
+
+  it.each([
+    ['el catálogo da el organismo', { ...vacio, rrhhSponsor: 'BBK' }, ''],
+    ['el catálogo da el plazo', { ...vacio, rrhhEndDate: '30/12/2026' }, ''],
+    ['la ficha da el organismo', vacio, '<organizer>BBK</organizer>'],
+    ['la ficha da el plazo', vacio, '<endDate>30/12/2026</endDate>'],
+  ])('la conserva si %s', async (_, cambios, resto) => {
+    const { plazas, avisos } = await ejecutar([enGazteaukera(reciente, cambios)], {
+      [`${GAZ}/${reciente}/ficha`]: fichaGaz(IGUALDAD, resto),
+    }).resultado;
+    expect(plazas).toHaveLength(1);
+    expect(avisos).toEqual([]);
+  });
+
+  it('conserva la que no se ha podido leer: no se sabe qué trae', async () => {
+    const buenas = ['a', 'b', 'c', 'd'].map((x) => enGazteaukera(x));
+    const { plazas } = await ejecutar([...buenas, enGazteaukera(reciente, vacio)], {
+      [`${GAZ}/${reciente}/ficha`]: latin1('<html>Error</html>'),
+    }).resultado;
+    expect(plazas).toHaveLength(5);
+  });
+
+  it('no afecta al IVAP', async () => {
+    const { plazas } = await ejecutar([registro(IVAP, 'a', vacio)], {
+      [`${IVAP}/a/metadatos`]: latin1('<nada/>'),
+    }).resultado;
+    expect(plazas).toHaveLength(1);
+  });
+});
+
 describe('plazo de la ficha', () => {
   const con = (fin: string) => ({
     [`${IVAP}/a/ficha`]: latin1(`<rrhh><title>Peón</title><endDate>${fin}</endDate></rrhh>`),
