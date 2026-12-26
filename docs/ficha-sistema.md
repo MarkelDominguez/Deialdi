@@ -37,5 +37,5 @@ Dominio propio: opcional, precio sin comprobar.
 - **Copias:** el código está en este equipo y en GitHub. Los datos se vuelven a descargar de la fuente.
 - **Datos que se pueden perder:** ninguno propio. Si la fuente retira una convocatoria, desaparece también de la web.
 - **Tiempo de recuperación:** desconocido hasta probarlo.
-- **Pasos:** volver a la versión anterior con `wrangler rollback`. Se probará antes de abrir.
+- **Pasos:** volver a la versión anterior desde el panel de Cloudflare. Se probará antes de abrir.
 - **Alertas:** pendientes: web caída, tarea diaria fallida y datos con más de dos días.

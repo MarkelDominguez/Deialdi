@@ -10,8 +10,8 @@ Las reglas generales están en `/etc/claude-code/CLAUDE.md`.
 - Orden para arrancarlo: `npm install` la primera vez y `npm run dev`. Se abre en `http://localhost:4321`.
 - Descargar las convocatorias: `npm run datos`. Quedan en `datos/convocatorias.json`, fuera de Git. Necesita acceso a `euskadi.eus`: lo lanza Markel, el aislamiento de Claude no llega.
 - Navegador de pruebas: se guarda en `.playwright/`, con `PLAYWRIGHT_BROWSERS_PATH=.playwright npx playwright install --only-shell chromium`.
-- Entorno de `main` similar a producción: pendiente. No puede ser accesible desde internet.
-- Cómo se publica y cómo se vuelve atrás: pendiente de montar. Previsto: `wrangler deploy` desde `production` y `wrangler rollback`.
+- Entorno de `main` similar a producción: `npm run ensayo`, que simula Cloudflare en este equipo. Se abre en `http://localhost:8787` y no es accesible desde internet.
+- Cómo se publica y cómo se vuelve atrás: pendiente de montar, según el plan aprobado el 2026-12-26. Previsto: una tarea de GitHub que publica desde `production` y, para volver atrás, elegir la versión anterior en el panel de Cloudflare.
 
 ## Reglas propias
 

@@ -87,11 +87,17 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - Se lanza a mano. La ejecución diaria se activará cuando responda Open Data Euskadi o se decida qué hacer sin respuesta; la publicación, cuando esté Cloudflare y probada la vuelta atrás.
 - `tests/web-real` no está en `comprobaciones.json` porque necesita datos recién descargados.
 
+## Publicación
+
+- `wrangler.jsonc` publica solo los archivos de `dist/`, sin programa en el servidor. Las direcciones de prueba de cada versión están desactivadas porque serían visibles desde internet.
+- El ensayo de `main` se hace en el equipo de Markel con `npm run ensayo`: es gratis y no expone nada.
+- La clave de publicar la crea Markel, con permiso solo para este proyecto, y va directa a los secretos de GitHub.
+- Wrangler 4.177.0 avisa de que Cloudflare recomienda ahora otra herramienta, `cf`. Se mantiene Wrangler, que cubre lo que hace falta; se revisará si deja de tener soporte.
+
 ## Pendiente de comprobar
 
 - Las tareas programadas de GitHub solo se ejecutan desde la rama predeterminada, pueden retrasarse y, en repositorios públicos, se desactivan tras 60 días sin actividad. Hay que decidir la rama predeterminada y montar una alerta externa.
 - Traducción al euskera: provisional, la debe revisar una persona que lo domine.
-- Cómo montar el entorno de `main` sin que sea accesible desde internet.
 
 ## Quién aporta qué
 

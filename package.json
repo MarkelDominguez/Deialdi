@@ -11,6 +11,7 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "ensayo": "npm run build && wrangler dev --ip 127.0.0.1 --port 8787",
     "tipos": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "format": "prettier --write ."
   },
@@ -31,7 +32,8 @@
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "css-select": "7.0.0",

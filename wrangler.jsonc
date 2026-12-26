@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deialdi",
+  "compatibility_date": "2026-12-17",
+  // Solo archivos: no hay programa en el servidor.
+  "assets": { "directory": "./dist" },
+  "workers_dev": true,
+  // Sin direcciones de prueba: cada versión subida sería visible desde internet.
+  "preview_urls": false,
+  "send_metrics": false,
+}

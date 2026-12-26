@@ -34,3 +34,6 @@ test-results/
 
 # Convocatorias descargadas: se regeneran cada día
 /datos/
+
+# Archivos temporales de Wrangler
+.wrangler/
