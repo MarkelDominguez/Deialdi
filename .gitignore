@@ -1,0 +1,27 @@
+# Claves y configuración privada
+.env
+.env.*
+!.env.example
+!.env.test
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets/
+
+# Dependencias y archivos generados
+node_modules/
+__pycache__/
+.venv/
+dist/
+build/
+coverage/
+
+# Registros y archivos del sistema
+*.log
+.DS_Store
+
+# Ajustes personales de Claude Code
+.claude/settings.local.json
+.claude/.cc-writes/
