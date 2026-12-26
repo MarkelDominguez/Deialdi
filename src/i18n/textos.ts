@@ -16,6 +16,8 @@ interface Textos {
   misEstudios: string;
   miEuskera: string;
   dondeBusco: string;
+  incluirEstatales: string;
+  conEstatales: string;
   sinFiltrar: string;
   sinAcreditar: string;
   quitarFiltros: string;
@@ -29,7 +31,7 @@ interface Textos {
   podrianNota: string;
   ningunaEncaja: string;
   convocatorias: (n: number) => string;
-  resumen: (si: number, duda: number, no: number) => string;
+  resumen: (si: number, duda: number, no: number, estatales: number) => string;
 
   finDePlazo: string;
   sinFecha: string;
@@ -76,6 +78,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
     misEstudios: 'Mis estudios',
     miEuskera: 'Mi euskera',
     dondeBusco: 'Dónde busco',
+    incluirEstatales: 'Incluir plazas estatales',
+    conEstatales: 'estatales',
     sinFiltrar: 'Sin filtrar',
     sinAcreditar: 'Sin título de euskera',
     quitarFiltros: 'Quitar filtros',
@@ -89,8 +93,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
     podrianNota: 'Les falta algún dato, o depende de la plaza que elijas.',
     ningunaEncaja: 'Ninguna encaja con seguridad. Prueba a quitar algún filtro.',
     convocatorias: (n) => (n === 1 ? '1 convocatoria' : `${n} convocatorias`),
-    resumen: (si, duda, no) =>
-      `Encajan: ${si}. Podrían encajar: ${duda}. No encajan y no se muestran: ${no}.`,
+    resumen: (si, duda, no, estatales) =>
+      `Encajan: ${si}. Podrían encajar: ${duda}. ${estatales > 0 ? `Estatales ocultas: ${estatales}. ` : ''}No encajan y no se muestran: ${no}.`,
 
     finDePlazo: 'Fin de plazo',
     sinFecha: 'Sin fecha',
@@ -150,6 +154,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
     misEstudios: 'Nire ikasketak',
     miEuskera: 'Nire euskara',
     dondeBusco: 'Non bilatzen dudan',
+    incluirEstatales: 'Sartu Estatuko plazak',
+    conEstatales: 'Estatukoak',
     sinFiltrar: 'Iragazi gabe',
     sinAcreditar: 'Euskara-titulurik gabe',
     quitarFiltros: 'Kendu iragazkiak',
@@ -163,8 +169,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
     podrianNota: 'Daturen bat falta zaie, edo aukeratzen duzun plazaren araberakoa da.',
     ningunaEncaja: 'Ez dago ziur bat datorrenik. Saiatu iragazkiren bat kentzen.',
     convocatorias: (n) => (n === 1 ? 'Deialdi 1' : `${n} deialdi`),
-    resumen: (si, duda, no) =>
-      `Bat datoz: ${si}. Bat etor litezke: ${duda}. Ez datoz bat, eta ez dira erakusten: ${no}.`,
+    resumen: (si, duda, no, estatales) =>
+      `Bat datoz: ${si}. Bat etor litezke: ${duda}. ${estatales > 0 ? `Estatukoak, ezkutuan: ${estatales}. ` : ''}Ez datoz bat, eta ez dira erakusten: ${no}.`,
 
     finDePlazo: 'Epearen amaiera',
     sinFecha: 'Datarik ez',

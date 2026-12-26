@@ -17,12 +17,17 @@ export interface Perfil {
   estudios: (typeof ESTUDIOS)[number] | '';
   euskera: (typeof EUSKERA)[number] | '';
   zonas: (typeof ZONAS)[number][];
+  /** Al buscar por zona, mostrar también las estatales, que no dicen el destino. */
+  estatales: boolean;
 }
 
-export const PERFIL_VACIO: Perfil = { estudios: '', euskera: '', zonas: [] };
+export const PERFIL_VACIO: Perfil = { estudios: '', euskera: '', zonas: [], estatales: false };
 
-/** «duda»: a la ficha le falta el dato. Nunca se oculta por eso. */
-export type Encaje = 'si' | 'duda' | 'no';
+/**
+ * «duda»: a la ficha le falta el dato. Nunca se oculta por eso.
+ * «estatal-oculta»: se vería al marcar la casilla de las estatales.
+ */
+export type Encaje = 'si' | 'duda' | 'no' | 'estatal-oculta';
 
 /** La parte de la plaza que hace falta para filtrar en el navegador. */
 export interface DatosFiltro {
@@ -61,6 +66,9 @@ export function encaje(plaza: DatosFiltro, perfil: Perfil): Encaje {
   if (perfil.euskera) partes.push(encajaEuskera(plaza.euskera, perfil.euskera));
   if (perfil.zonas.length > 0) partes.push(encajaZona(plaza.zona, perfil.zonas));
   if (partes.includes('no')) return 'no';
+  if (plaza.zona === 'estatal' && perfil.zonas.length > 0 && !perfil.estatales) {
+    return 'estatal-oculta';
+  }
   return partes.includes('duda') ? 'duda' : 'si';
 }
 
@@ -76,11 +84,12 @@ export function leerPerfil(guardado: string | null): Perfil {
   } catch {
     return PERFIL_VACIO;
   }
-  const { estudios, euskera, zonas } = (datos ?? {}) as Record<string, unknown>;
+  const { estudios, euskera, zonas, estatales } = (datos ?? {}) as Record<string, unknown>;
   return {
     estudios: ESTUDIOS.find((e) => e === estudios) ?? '',
     euskera: EUSKERA.find((e) => e === euskera) ?? '',
     zonas: Array.isArray(zonas) ? ZONAS.filter((z) => zonas.includes(z)) : [],
+    estatales: estatales === true,
   };
 }
 

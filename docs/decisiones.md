@@ -49,7 +49,7 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - **Título, cantidad y plazo:** se toman de la ficha de cada plaza. En Gazteaukera, el título del catálogo era de otra plaza o de otra cantidad en 68 de 98 fichas (2026-12-26). Desde entonces se toman de su página. Si no se puede leer, la plaza sale con el «título sin confirmar».
 - **Registros sin plazo ni organismo:** en Gazteaukera se quitan solo si su página no habla de un empleo, y `npm run datos` dice cuántos. Había 12 el 2026-12-26: 11 cerrados y una vivienda compartida. Es una excepción, aprobada por Markel, a la regla de no ocultar plazas dudosas.
 - **Requisitos de Gazteaukera:** se guarda solo el nivel de estudios. No se copia el texto, porque no consta que la licencia de los datos lo cubra. El euskera queda «sin confirmar»: pocas páginas lo dicen y es fácil malinterpretarlo.
-- **Permisos (2026-12-26):** el `robots.txt` de Gazteaukera y del IVAP permite las páginas, pero excluye las fichas de datos (`/data/`) y los metadatos (`idxContent`) que enlaza el propio catálogo. Del IVAP se siguen usando. Pendiente: preguntar a Open Data Euskadi antes de publicar.
+- **Permisos (2026-12-26):** el `robots.txt` de Gazteaukera y del IVAP permite las páginas, pero excluye las fichas de datos (`/data/`) y los metadatos (`idxContent`) que enlaza el propio catálogo. Del IVAP se siguen usando. Pendiente: preguntar a Open Data Euskadi antes de publicar, con el texto de `docs/mensaje-open-data.md`.
 - **Si Gazteaukera cambia el diseño:** la plaza sale con lo que diga el catálogo y el título sin confirmar. Si falla más del 25 %, no se genera nada y se conserva la lista anterior.
 - **Contraste con las páginas (2026-12-26):** se abrieron las 133 enlazadas. Sin las 12 sin plazo, las 121 restantes coinciden en puesto, organismo y plazo. Dos se contradicen a sí mismas (Legazpi y Valle de Trápaga): se dejan con su enlace.
 - **Cantidades distintas:** al unir una pareja vale la del IVAP. Hay un caso: traductores de la Diputación de Bizkaia, 4 en el IVAP y 5 en Gazteaukera, que incluye una reservada.
@@ -60,7 +60,7 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - Lista única por fecha de cierre. Los días que quedan se calculan en el dispositivo, con la fecha de Euskadi: lo que ya ha cerrado desaparece aunque la web no se haya actualizado.
 - Al filtrar hay tres resultados: «encajan», «podrían encajar» (falta un dato o depende de la plaza) y «no encajan», que no se muestran pero se cuentan.
 - Un título superior sirve para plazas que piden menos. Se compara el nivel de estudios, no la carrera concreta: la página pide comprobarlo en la ficha.
-- Las plazas estatales y las del Gobierno Vasco sin destino concreto salen como «podrían encajar» al filtrar por zona.
+- Al filtrar por zona, las del Gobierno Vasco sin destino concreto salen como «podrían encajar». Las estatales se ocultan salvo que se marque «Incluir plazas estatales», y el recuento dice cuántas hay ocultas. Lo decidió Markel, sabiendo que alguna podría tener destino en Euskadi.
 - El perfil se guarda en el dispositivo (`localStorage`, clave `deialdi-perfil`). Sin JavaScript se ve la lista completa, sin filtros.
 - Las pruebas usan `tests/datos/convocatorias.json`: convocatorias públicas reales y casos difíciles. La web real usa `datos/convocatorias.json`.
 

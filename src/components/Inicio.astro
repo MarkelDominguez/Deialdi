@@ -61,6 +61,12 @@ const { plazas, generado } = cargarConvocatorias();
               </label>
             ))}
           </div>
+          <div id="casilla-estatales" hidden>
+            <label>
+              <input type="checkbox" name="estatales" />
+              {t.incluirEstatales}
+            </label>
+          </div>
         </fieldset>
         <button type="reset" hidden>
           {t.quitarFiltros}
@@ -196,7 +202,7 @@ const { plazas, generado } = cargarConvocatorias();
     flex-wrap: wrap;
     gap: 0 1.25rem;
   }
-  .zonas label {
+  fieldset label {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;

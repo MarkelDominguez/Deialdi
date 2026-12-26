@@ -58,10 +58,28 @@ describe('encaje', () => {
     ['araba', 'si'],
     ['gipuzkoa', 'no'],
     ['euskadi', 'duda'],
-    ['estatal', 'duda'],
     ['sin-confirmar', 'duda'],
   ])('zona %s buscando en Bizkaia y Araba: %s', (zona, esperado) => {
     expect(encaje(plaza({ zona }), perfil({ zonas: ['bizkaia', 'araba'] }))).toBe(esperado);
+  });
+
+  it.each<[string, Partial<DatosFiltro>, Partial<Perfil>, string]>([
+    ['con zona, se oculta aparte', {}, { zonas: ['araba'] }, 'estatal-oculta'],
+    ['con zona y casilla, es dudosa', {}, { zonas: ['araba'], estatales: true }, 'duda'],
+    ['sin zona, no se oculta', {}, { estudios: 'universitarios' }, 'si'],
+    [
+      'si no encaja por estudios, cuenta como «no»',
+      { estudios: ['universitarios'] },
+      { zonas: ['araba'], estudios: 'eso' },
+      'no',
+    ],
+    ['otra sin destino concreto no se oculta', { zona: 'euskadi' }, { zonas: ['araba'] }, 'duda'],
+  ])('plaza estatal: %s', (_, cambios, mio, esperado) => {
+    expect(encaje(plaza({ zona: 'estatal', ...cambios }), perfil(mio))).toBe(esperado);
+  });
+
+  it('incluir las estatales no es un filtro por sí solo', () => {
+    expect(hayFiltros(perfil({ estatales: true }))).toBe(false);
   });
 
   it('un «no» seguro pesa más que una duda, y una duda más que un sí', () => {
@@ -73,15 +91,24 @@ describe('encaje', () => {
 
 describe('leerPerfil', () => {
   it('recupera un perfil guardado', () => {
-    const p: Perfil = { estudios: 'eso', euskera: 'C1', zonas: ['araba'] };
+    const p: Perfil = { estudios: 'eso', euskera: 'C1', zonas: ['araba'], estatales: true };
     expect(leerPerfil(JSON.stringify(p))).toEqual(p);
   });
-  it.each([null, '', '{', 'null', '[]', '5', '{"estudios":"x","euskera":1,"zonas":"araba"}'])(
-    'ignora lo que no vale: %s',
-    (guardado) => {
-      expect(leerPerfil(guardado)).toEqual(PERFIL_VACIO);
-    },
-  );
+  it('un perfil guardado antes de existir la casilla no incluye las estatales', () => {
+    const antiguo = '{"estudios":"eso","euskera":"","zonas":["araba"]}';
+    expect(leerPerfil(antiguo)).toEqual(perfil({ estudios: 'eso', zonas: ['araba'] }));
+  });
+  it.each([
+    null,
+    '',
+    '{',
+    'null',
+    '[]',
+    '5',
+    '{"estudios":"x","euskera":1,"zonas":"araba","estatales":"si"}',
+  ])('ignora lo que no vale: %s', (guardado) => {
+    expect(leerPerfil(guardado)).toEqual(PERFIL_VACIO);
+  });
 });
 
 describe('plazoEn', () => {

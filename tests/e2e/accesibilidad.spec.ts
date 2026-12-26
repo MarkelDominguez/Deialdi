@@ -11,6 +11,7 @@ for (const ruta of ['/', '/eu/']) {
 
       // Con filtros aparecen títulos, avisos y el botón de quitarlos.
       await page.locator('[name=estudios]').selectOption('universitarios');
+      await page.locator('[value=bizkaia]').check();
       await page.locator('details:visible summary').last().click();
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     });

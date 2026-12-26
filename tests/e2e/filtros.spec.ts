@@ -27,14 +27,36 @@ test('filtrar separa las que encajan, las dudosas y oculta las demás', async ({
   await abrir(page);
   await filtrar(page);
   await expect(resumen(page)).toHaveText(
-    'Encajan: 1. Podrían encajar: 4. No encajan y no se muestran: 5.',
+    'Encajan: 1. Podrían encajar: 3. Estatales ocultas: 1. No encajan y no se muestran: 5.',
   );
   const encajan = page.getByRole('region', { name: 'Encajan con tu perfil' });
   await expect(encajan.locator('.plaza:visible')).toHaveCount(1);
   await expect(encajan).toContainText('peón/a operario/a');
   const dudosas = page.getByRole('region', { name: 'Podrían encajar' });
-  await expect(dudosas.locator('.plaza:visible')).toHaveCount(4);
-  await expect(dudosas.locator('.plaza').first()).toContainText('Red Sanitaria Militar');
+  await expect(dudosas.locator('.plaza:visible')).toHaveCount(3);
+  await expect(page.getByText('Red Sanitaria Militar')).toBeHidden();
+});
+
+test('la casilla de estatales sale al elegir zona, las muestra y se recuerda', async ({ page }) => {
+  await abrir(page);
+  const casilla = page.getByLabel('Incluir plazas estatales');
+  const estatal = page.getByText('Red Sanitaria Militar');
+  await expect(casilla).toBeHidden();
+  await page.getByLabel('Mis estudios').selectOption({ label: 'Universitarios' });
+  await expect(casilla).toBeHidden();
+  await expect(estatal).toBeVisible();
+
+  await page.getByLabel('Bizkaia').check();
+  await expect(casilla).not.toBeChecked();
+  await expect(estatal).toBeHidden();
+  await expect(resumen(page)).toContainText('Estatales ocultas: 1.');
+
+  await casilla.check();
+  await expect(estatal).toBeVisible();
+  await expect(resumen(page)).not.toContainText('Estatales');
+  await page.reload();
+  await expect(estatal).toBeVisible();
+  await expect(page.locator('#perfil-resumen')).toHaveText('Universitarios, Bizkaia, estatales');
 });
 
 test('el perfil se recuerda al volver y al cambiar de idioma, y se puede borrar', async ({
@@ -43,12 +65,12 @@ test('el perfil se recuerda al volver y al cambiar de idioma, y se puede borrar'
   await abrir(page);
   await filtrar(page);
   await page.reload();
-  await expect(visibles(page)).toHaveCount(5);
+  await expect(visibles(page)).toHaveCount(4);
   await expect(page.locator('#perfil-resumen')).toHaveText('Universitarios, Euskera B2, Bizkaia');
 
   await page.getByRole('link', { name: 'Euskara' }).click();
   await expect(page.getByRole('region', { name: 'Zure profilarekin bat datoz' })).toBeVisible();
-  await expect(visibles(page)).toHaveCount(5);
+  await expect(visibles(page)).toHaveCount(4);
 
   const boton = page.getByRole('button', { name: 'Kendu iragazkiak' });
   if (!(await boton.isVisible())) await page.locator('#perfil > summary').click();

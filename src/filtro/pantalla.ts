@@ -33,6 +33,7 @@ const ninguna = pieza('ninguna', HTMLElement);
 const listaSi = pieza('lista-si', HTMLElement);
 const listaDuda = pieza('lista-duda', HTMLElement);
 const seccionDuda = pieza('seccion-duda', HTMLElement);
+const casillaEstatales = pieza('casilla-estatales', HTMLElement);
 const quitar = formulario.querySelector('button');
 
 const plazas = [...listaSi.querySelectorAll<HTMLElement>(':scope > li')].map((elemento) => ({
@@ -65,6 +66,7 @@ function delFormulario(): Perfil {
       estudios: datos.get('estudios'),
       euskera: datos.get('euskera'),
       zonas: datos.getAll('zonas'),
+      estatales: datos.has('estatales'),
     }),
   );
 }
@@ -74,7 +76,8 @@ function alFormulario(perfil: Perfil): void {
     if (campo instanceof HTMLSelectElement) {
       campo.value = campo.name === 'estudios' ? perfil.estudios : perfil.euskera;
     } else if (campo instanceof HTMLInputElement) {
-      campo.checked = perfil.zonas.some((z) => z === campo.value);
+      campo.checked =
+        campo.name === 'estatales' ? perfil.estatales : perfil.zonas.some((z) => z === campo.value);
     }
   }
 }
@@ -100,19 +103,20 @@ function resumirPerfil(perfil: Perfil): string {
       ? t.sinAcreditar
       : perfil.euskera && `${t.euskera} ${perfil.euskera}`,
     ...perfil.zonas.map((z) => t.zonas[z]),
+    perfil.zonas.length > 0 && perfil.estatales && t.conEstatales,
   ].filter(Boolean);
   return partes.join(', ') || t.sinFiltros;
 }
 
 function pintar(perfil: Perfil): void {
   const hoy = diaEnEuskadi(new Date());
-  const cuenta = { si: 0, duda: 0, no: 0 };
+  const cuenta = { si: 0, duda: 0, no: 0, 'estatal-oculta': 0 };
   ponerPlazos(hoy);
   for (const { elemento, datos } of plazas) {
     // Si la web lleva días sin actualizarse, lo que ya ha cerrado no se muestra.
     const cerrada = plazoEn(hoy, datos.inicio, datos.fin).tipo === 'cerrado';
     const resultado = encaje(datos, perfil);
-    elemento.hidden = cerrada || resultado === 'no';
+    elemento.hidden = cerrada || resultado === 'no' || resultado === 'estatal-oculta';
     if (!cerrada) cuenta[resultado]++;
     // Se recorren en orden, así que cada lista conserva el orden por fecha.
     (resultado === 'duda' ? listaDuda : listaSi).append(elemento);
@@ -120,7 +124,7 @@ function pintar(perfil: Perfil): void {
 
   const filtrando = hayFiltros(perfil);
   resumen.textContent = filtrando
-    ? t.resumen(cuenta.si, cuenta.duda, cuenta.no)
+    ? t.resumen(cuenta.si, cuenta.duda, cuenta.no, cuenta['estatal-oculta'])
     : t.convocatorias(cuenta.si);
   tituloSi.textContent = filtrando ? t.encajan : t.todas;
   // Sin filtros, el recuento ya hace de título a la vista.
@@ -129,6 +133,7 @@ function pintar(perfil: Perfil): void {
   ninguna.hidden = !filtrando || cuenta.si > 0;
   seccionDuda.hidden = cuenta.duda === 0;
   perfilResumen.textContent = resumirPerfil(perfil);
+  casillaEstatales.hidden = perfil.zonas.length === 0;
   if (quitar) quitar.hidden = !filtrando;
 }
 

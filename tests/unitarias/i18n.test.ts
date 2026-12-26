@@ -25,12 +25,21 @@ describe('TEXTOS', () => {
       if (typeof valor === 'object' && valor !== null) {
         for (const [clave, hijo] of Object.entries(valor)) revisar(hijo, `${donde}.${clave}`);
       } else {
-        const texto = typeof valor === 'function' ? String(valor(2, 3, 4)) : String(valor);
+        const texto = typeof valor === 'function' ? String(valor(2, 3, 4, 5)) : String(valor);
         expect(texto.trim(), donde).not.toBe('');
         expect(texto, donde).not.toContain('undefined');
       }
     };
     for (const idioma of IDIOMAS) revisar(TEXTOS[idioma], idioma);
+  });
+
+  it('solo menciona las estatales ocultas si las hay', () => {
+    expect(TEXTOS.es.resumen(1, 2, 3, 4)).toBe(
+      'Encajan: 1. Podrían encajar: 2. Estatales ocultas: 4. No encajan y no se muestran: 3.',
+    );
+    for (const idioma of IDIOMAS) {
+      expect(TEXTOS[idioma].resumen(1, 2, 3, 0)).not.toMatch(/estat/i);
+    }
   });
 
   it('distingue el último día y el singular', () => {
