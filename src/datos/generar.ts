@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import { aPlaza, carpetaDe, esquemaRegistro, type Registro } from './catalogo.ts';
+import { aPlaza, carpetaDe, esquemaRegistro, fuenteDe, type Registro } from './catalogo.ts';
 import { unirRepetidas } from './duplicados.ts';
 import { aFechaIso, diaEnEuskadi, diasEntre } from './fechas.ts';
-import { completar, soloTraeTitulo } from './ficha.ts';
+import { completar } from './ficha.ts';
+import { completarConPagina } from './pagina.ts';
 import type { Plaza } from './tipos.ts';
 
 export const URL_CATALOGO =
@@ -39,7 +40,7 @@ export async function generar(
 
   let pedidas = 0;
   let fallidas = 0;
-  let soloTitulo = 0;
+  let noSonEmpleo = 0;
   const intentar = async <T>(
     url: string,
     usar: (bytes: Uint8Array) => T,
@@ -65,12 +66,14 @@ export async function generar(
         (await intentar(registro.metadataXML, ultimaFecha, null));
       if (publicada && publicada < hoy && diasEntre(publicada, hoy) > DIAS_SIN_PLAZO) return null;
     }
+    if (fuenteDe(registro) !== 'gazteaukera')
+      return intentar(registro.dataXML, (bytes) => completar(plaza, bytes, hoy), plaza);
     return intentar<Plaza | null>(
-      registro.dataXML,
+      registro.physicalUrl,
       (bytes) => {
-        if (!soloTraeTitulo(plaza, bytes)) return completar(plaza, bytes, hoy);
-        soloTitulo++;
-        return null;
+        const completa = completarConPagina(plaza, bytes);
+        if (completa === null) noSonEmpleo++;
+        return completa;
       },
       plaza,
     );
@@ -80,8 +83,8 @@ export async function generar(
     throw new Error(`No se han podido leer ${fallidas} de ${pedidas} fichas.`);
   }
 
-  if (soloTitulo > 0)
-    avisos.push(`Fichas de Gazteaukera quitadas por traer solo el título: ${soloTitulo}`);
+  if (noSonEmpleo > 0)
+    avisos.push(`Páginas de Gazteaukera quitadas por no ser un empleo: ${noSonEmpleo}`);
 
   // La ficha puede aclarar que una plaza es de fuera o que ya ha cerrado.
   const visibles = unirRepetidas(plazas.filter((p) => p !== null && abierta(p)) as Plaza[]);

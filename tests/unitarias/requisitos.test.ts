@@ -57,6 +57,20 @@ describe('leerTitulacion', () => {
       'A2',
       ['universitarios', 'fp-superior'],
     ],
+    // Textos reales de Gazteaukera consultados el 2026-12-26.
+    ['Título de Educación Secundaria Obligatorio o equivalente', '', ['eso']],
+    ['Título de Facultativo/a Especialista o equivalente', '', ['universitarios']],
+    ['Bachiller, técnico F.P.2 o equivalente.', '', ['fp-superior', 'bachiller-fp-media']],
+    [
+      'Título de bachiller, formación profesional de II grado o equivalente',
+      '',
+      ['fp-superior', 'bachiller-fp-media'],
+    ],
+    [
+      'Grado en Ingeniería. Título habilitante de técnico o técnica superior de prevención de riesgos laborales.',
+      '',
+      ['universitarios'],
+    ],
     ['Las indicadas en las bases.', 'C1', ['bachiller-fp-media']],
     ['Las indicadas en las bases.', '', []],
     ['', '', []],

@@ -47,7 +47,7 @@ export function numeroDe(vacantes: string, titulo: string): number | null {
 export function aPlaza(r: Registro, hoy: string): Plaza {
   const organismo = aTexto(r.rrhhSponsor);
   const fuente = fuenteDe(r);
-  // En Gazteaukera el nombre del catálogo suele ser el de otra plaza: solo vale el de la ficha.
+  // En Gazteaukera el nombre del catálogo suele ser el de otra plaza: solo vale el de su página.
   const titulo = fuente === 'gazteaukera' ? null : aTexto(r.documentName);
   const fin = aFechaIso(r.rrhhEndDate);
   return {

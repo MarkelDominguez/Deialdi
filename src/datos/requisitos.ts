@@ -53,14 +53,14 @@ function estadoEuskera(p: string, hoy: string): Euskera['estado'] {
 const ESTUDIOS: [NivelEstudios, RegExp][] = [
   [
     'universitarios',
-    /\bgrado\b(?! (?:medio|superior))|licenciatura|licenciad|diplomatura|diplomad|ingenier|arquitect|universitari|titulo superior|titulacion media|medicina|veterinaria/,
+    /(?<!\bi{1,2} )\bgrado\b(?! (?:medio|superior))|facultativ[oa](?:\/a)? especialista|licenciatura|licenciad|diplomatura|diplomad|ingenier|arquitect|universitari|titulo superior|titulacion media|medicina|veterinaria/,
   ],
   [
     'fp-superior',
-    /tecnic[oa](?:\/a)? superior|grado superior|(?:3\.?.?|tercer|segundo) (?:de |grado de )formacion profesional|fp ?(?:2|ii)\b/,
+    /tecnic[oa](?:\/a)? superior(?! de prevencion)|grado superior|(?:3\.?.?|tercer|segundo) (?:de |grado de )formacion profesional|f\.?p\.? ?(?:2|ii)\b|formacion profesional de ii grado/,
   ],
   ['bachiller-fp-media', /bachiller|grado medio|\bbup\b/],
-  ['eso', /graduad[oa] (?:en|escolar)|secundaria obligatoria|\be\.?s\.?o\b|graduado escolar/],
+  ['eso', /graduad[oa] (?:en|escolar)|secundaria obligatori[ao]|\be\.?s\.?o\b|graduado escolar/],
   [
     'basicos',
     /certificado de escolaridad|estudios primarios|sin titulacion|no se exige titulacion/,

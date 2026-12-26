@@ -11,7 +11,10 @@ describe('aTexto', () => {
       'Perfil lingüístico 1.',
     ],
     ['<script>alert(1)</script>Hola', 'alert(1) Hola'],
-    ['Biolog&#xED;a &amp; Qu&iacute;mica', 'Biología & Qu&iacute;mica'],
+    ['Biolog&#xED;a &amp; Qu&iacute;mica', 'Biología & Química'],
+    ['&Aacute;lava, ense&ntilde;anza y ling&uuml;&iacute;stica', 'Álava, enseñanza y lingüística'],
+    ['5.&ordf; planta &ndash; 20&nbsp;&euro;', '5.ª planta – 20 €'],
+    ['&noexiste;', '&noexiste;'],
     ['&#0;&#99999999;', '&#0;&#99999999;'],
     ['', ''],
   ])('%s', (html, texto) => {

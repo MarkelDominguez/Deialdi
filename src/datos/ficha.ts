@@ -23,7 +23,6 @@ const esquemaFicha = z.object({
   title: texto,
   vacancies: texto,
   endDate: texto,
-  organizer: texto,
   group: texto,
   linguistic_profile: texto,
   qualification: texto,
@@ -37,22 +36,7 @@ const esquemaFicha = z.object({
 /** Las fichas declaran ISO-8859-1; windows-1252 lo incluye y añade comillas y rayas. */
 export function leerFicha(bytes: Uint8Array) {
   const documento: unknown = lector.parse(new TextDecoder('windows-1252').decode(bytes));
-  const { rrhh, gazteaukeraIndexableRRHHPosition } = z
-    .object({ rrhh: z.unknown(), gazteaukeraIndexableRRHHPosition: z.unknown() })
-    .partial()
-    .parse(documento);
-  return esquemaFicha.parse(rrhh ?? gazteaukeraIndexableRRHHPosition);
-}
-
-/**
- * En Gazteaukera, una ficha sin plazo ni organismo solo trae un título que no es el de su página:
- * las 12 que había el 2026-12-26 llevaban a otra cosa.
- */
-export function soloTraeTitulo(plaza: Plaza, bytes: Uint8Array): boolean {
-  if (plaza.fuentes[0]?.fuente !== 'gazteaukera' || plaza.fin !== null || plaza.organismo)
-    return false;
-  const f = leerFicha(bytes);
-  return aFechaIso(f.endDate.trim()) === null && aTexto(f.organizer) === '';
+  return z.object({ rrhh: esquemaFicha }).parse(documento).rrhh;
 }
 
 /** Completa la plaza con su ficha, que es lo que se ve al abrir el enlace: si difieren, manda ella. */
