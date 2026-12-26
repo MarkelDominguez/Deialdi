@@ -1,0 +1,63 @@
+# Decisiones
+
+Versiones, licencias y precios consultados el 2026-12-26 en las fuentes oficiales.
+
+## Criterio
+
+Markel pidió herramientas consolidadas, con soporte y de uso actual, y tener presente la seguridad a futuro.
+
+## Herramientas
+
+| Para qué                  | Herramienta              | Versión | Por qué                                                                       |
+| ------------------------- | ------------------------ | ------- | ----------------------------------------------------------------------------- |
+| Ejecutar las herramientas | Node.js                  | 26 LTS  | La que instaló Markel (26.15.1). Soporte hasta el 30-04-2029                  |
+| Lenguaje                  | TypeScript               | 6.0.3   | La 7 ya existe, pero `@astrojs/check` y `typescript-eslint` aún no la admiten |
+| Web                       | Astro                    | 7.5.3   | Genera páginas estáticas: rápidas y con poco que atacar                       |
+| Validar los datos         | Zod                      | 4.6.7   | Rechaza datos con un formato inesperado                                       |
+| Leer las fichas XML       | fast-xml-parser          | 5.12.2  | Las fichas del IVAP vienen en XML                                             |
+| Pruebas unitarias         | Vitest                   | 5.1.2   | Compatible con Node 26                                                        |
+| Pruebas en navegador      | Playwright               | 1.66.1  | Prueba la web como la usa una persona                                         |
+| Accesibilidad             | axe-core para Playwright | 4.14.1  | Detecta fallos WCAG automatizables; no sustituye a la revisión manual         |
+| Revisar el código         | ESLint                   | 10.17.0 | Avisa de errores habituales                                                   |
+| Formato                   | Prettier                 | 3.10.3  | Mantiene un estilo único                                                      |
+| Publicar                  | Wrangler                 | 4.177.0 | Herramienta oficial de Cloudflare                                             |
+
+Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
+
+## Infraestructura
+
+- **Código y tareas diarias: GitHub y GitHub Actions.** Gratis en repositorios públicos; en privados incluye 12 $ de uso al mes.
+- **Web: Cloudflare Workers, solo archivos estáticos.** Esas peticiones son gratuitas e ilimitadas.
+- **Base de datos: ninguna por ahora.** Los datos son públicos y se regeneran cada día. Con cuentas, la candidata es Cloudflare D1.
+
+## Datos
+
+- Fuente principal: catálogo «OPE de otras administraciones públicas vascas» de Open Data Euskadi (CC BY 4.0: hay que citar la fuente).
+- Reúne dos orígenes. Las fichas del **IVAP** revisadas traen titulación y perfil de euskera, como texto. Las de **Gazteaukera** no traen requisitos.
+- El catálogo de la Administración Autonómica se descarta: 5 registros, el último de 2018.
+- Hay plazas repetidas con plazos distintos. Se unirán, se mostrará el plazo más temprano y se avisará de la diferencia.
+- No hay fecha de examen ni listas en las fichas revisadas: quedan fuera de la primera versión.
+
+## Seguridad
+
+- Sin cuentas ni datos personales. El perfil se guarda solo en el dispositivo.
+- Los datos externos se validan y se muestran como texto. Solo se admiten enlaces `https` a dominios oficiales de una lista.
+- Cabeceras de seguridad en el archivo `_headers`, que Cloudflare aplica a los archivos estáticos.
+- La política de contenido (CSP) la genera Astro dentro de cada página estática. Comprobado al compilar el 2026-12-26; falta verla en un navegador.
+- Astro 7.5.3 arrastra versiones con avisos de seguridad de `domutils` y `css-what`. Se fuerzan las corregidas en `overrides` de `package.json`; se quitará cuando Astro las incorpore.
+- La clave de Cloudflare se guarda en los secretos de GitHub y solo permite publicar esta web.
+- Si los datos llegan vacíos, incompletos o con un formato distinto, no se publica: sigue la versión anterior.
+
+## Pendiente de comprobar
+
+- Las tareas programadas de GitHub solo se ejecutan desde la rama predeterminada, pueden retrasarse y, en repositorios públicos, se desactivan tras 60 días sin actividad. Hay que decidir la rama predeterminada y montar una alerta externa.
+- Pruebas en navegador (Playwright y accesibilidad): escritas, sin ejecutar hasta instalar el navegador de pruebas.
+- Traducción al euskera: provisional, la debe revisar una persona que lo domine.
+- Cómo montar el entorno de `main` sin que sea accesible desde internet.
+
+## Quién aporta qué
+
+Registro para la memoria del concurso.
+
+- **Markel:** idea y problema que resuelve, público, prioridad del móvil, criterio para elegir herramientas y aprobación del plan (2026-12-26).
+- **Claude Code (IA):** análisis de los datos y las bases, propuesta técnica, este documento y el esquema.

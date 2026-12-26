@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cómo funciona Deialdi por detrás</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fondo: light-dark(#f6f7f5, #151917);
+        --caja: light-dark(#ffffff, #1f2522);
+        --texto: light-dark(#1b211e, #e8ece9);
+        --suave: light-dark(#55605a, #a7b2ac);
+        --linea: light-dark(#cdd5d0, #3b4540);
+        --acento: light-dark(#0b6b4f, #6fd3b0);
+        --aviso: light-dark(#9a4a00, #f2b070);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 2rem 1.25rem 4rem;
+        background: var(--fondo);
+        color: var(--texto);
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 76rem;
+        margin: auto;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.9rem;
+        line-height: 1.2;
+      }
+      h2 {
+        margin: 3rem 0 0.25rem;
+        font-size: 1.3rem;
+      }
+      h3 {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      p {
+        margin: 0.35rem 0 0;
+        max-width: 68ch;
+      }
+      .suave,
+      .lugar {
+        color: var(--suave);
+      }
+      .lugar {
+        margin: 0 0 0.25rem;
+        font-size: 0.875rem;
+      }
+      .dibujo {
+        display: block;
+        width: 100%;
+        margin-top: 1.5rem;
+        border-radius: 0.6rem;
+      }
+      .flujo {
+        display: grid;
+        grid-template-columns: 1fr auto 1.5fr auto 1fr auto 1fr;
+        gap: 0.75rem;
+        align-items: center;
+        margin-top: 1.25rem;
+      }
+      .caja {
+        align-self: stretch;
+        padding: 1.1rem;
+        background: var(--caja);
+        border: 1px solid var(--linea);
+        border-radius: 0.6rem;
+      }
+      .principal {
+        border: 2px solid var(--acento);
+      }
+      .futuro {
+        border-style: dashed;
+      }
+      .flecha {
+        color: var(--acento);
+        font-size: 1.6rem;
+        text-align: center;
+      }
+      ul,
+      ol {
+        margin: 0.6rem 0 0;
+        padding-left: 1.25rem;
+      }
+      li + li {
+        margin-top: 0.3rem;
+      }
+      .tres {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+      .freno {
+        color: var(--aviso);
+        font-weight: 600;
+      }
+      @media (max-width: 60rem) {
+        .flujo,
+        .tres {
+          grid-template-columns: 1fr;
+        }
+        .flecha {
+          transform: rotate(90deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Cómo funciona Deialdi por detrás</h1>
+      <p class="suave">
+        Diseño de la primera versión, 26 de diciembre de 2026. Todavía no hay nada publicado.
+      </p>
+
+      <img
+        class="dibujo"
+        src="esquema.svg"
+        alt="Las plazas salen de las webs oficiales, GitHub las descarga y ordena cada día, Cloudflare guarda la web y el móvil muestra las que encajan."
+      />
+
+      <h2>El recorrido de los datos, una vez al día</h2>
+      <p>
+        La web se prepara de antemano. Cuando alguien entra, ya está hecha y solo hay que enviarla.
+      </p>
+      <div class="flujo">
+        <section class="caja">
+          <p class="lugar">Fuentes oficiales</p>
+          <h3>Convocatorias públicas</h3>
+          <ul>
+            <li>Open Data Euskadi: la lista de plazas</li>
+            <li>IVAP: titulación y euskera</li>
+            <li>Gazteaukera: más plazas, sin requisitos</li>
+          </ul>
+        </section>
+        <div class="flecha" aria-hidden="true">→</div>
+        <section class="caja principal">
+          <p class="lugar">GitHub, tarea diaria</p>
+          <h3>El taller</h3>
+          <ol>
+            <li>Descarga las plazas</li>
+            <li>Comprueba que el formato es el esperado</li>
+            <li>Une las repetidas y quita las de fuera de Euskadi</li>
+            <li>Extrae titulación, euskera y zona</li>
+            <li>Pasa las pruebas y genera las páginas</li>
+          </ol>
+          <p class="freno">Si algo falla, no publica.</p>
+        </section>
+        <div class="flecha" aria-hidden="true">→</div>
+        <section class="caja">
+          <p class="lugar">Cloudflare</p>
+          <h3>El escaparate</h3>
+          <ul>
+            <li>Guarda las páginas ya hechas</li>
+            <li>Las envía por conexión cifrada</li>
+            <li>Conserva versiones anteriores para volver atrás</li>
+          </ul>
+        </section>
+        <div class="flecha" aria-hidden="true">→</div>
+        <section class="caja">
+          <p class="lugar">Móvil u ordenador</p>
+          <h3>La persona</h3>
+          <ul>
+            <li>Filtra las plazas en su dispositivo</li>
+            <li>Añade el plazo a su calendario</li>
+            <li>Abre las bases oficiales</li>
+          </ul>
+        </section>
+      </div>
+
+      <h2>Dónde está cada dato</h2>
+      <div class="tres">
+        <section class="caja">
+          <h3>En el dispositivo</h3>
+          <p>Titulación, euskera, zona y favoritas. No se nos envían.</p>
+        </section>
+        <section class="caja">
+          <h3>En GitHub y Cloudflare</h3>
+          <p>
+            El código y las convocatorias, que ya son públicas. Cloudflare ve la IP de cada visita.
+          </p>
+        </section>
+        <section class="caja">
+          <h3>En los secretos de GitHub</h3>
+          <p>La clave para publicar. Nunca va en el código ni llega al navegador.</p>
+        </section>
+      </div>
+
+      <h2>Qué pasa si algo falla</h2>
+      <div class="tres">
+        <section class="caja">
+          <h3>La fuente no responde</h3>
+          <p>Sigue la última versión buena, con la fecha de sus datos a la vista.</p>
+        </section>
+        <section class="caja">
+          <h3>Un requisito no está claro</h3>
+          <p>La plaza se muestra como «sin confirmar», con enlace a la fuente oficial.</p>
+        </section>
+        <section class="caja">
+          <h3>Se publica algo mal</h3>
+          <p>Se recupera la versión anterior desde Cloudflare.</p>
+        </section>
+      </div>
+
+      <h2>Más adelante, si hay cuentas y avisos</h2>
+      <p>
+        No forma parte de la primera versión. Guardaría datos personales y necesita su propio plan.
+      </p>
+      <div class="tres">
+        <section class="caja futuro">
+          <h3>Acceso de usuarios</h3>
+          <p>Con un sistema ya probado, no hecho a medida.</p>
+        </section>
+        <section class="caja futuro">
+          <h3>Base de datos</h3>
+          <p>Cada persona solo podría ver lo suyo. Con copias y restauración probada.</p>
+        </section>
+        <section class="caja futuro">
+          <h3>Avisos automáticos</h3>
+          <p>Por correo o notificación, con baja sencilla y límite de gasto.</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import { TEXTOS, type Idioma } from '../i18n/textos';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = TEXTOS[idioma];
+---
+
+<Base idioma={idioma}>
+  <h1>{t.presentacion}</h1>
+  <p>{t.estado}</p>
+</Base>

@@ -1,0 +1,8 @@
+package-lock.json
+.claude/
+.vscode/
+.mcp.json
+
+# Archivos ocultos de la raíz: configuración local, no código
+/.*
+!/.prettierrc.json

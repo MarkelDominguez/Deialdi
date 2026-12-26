@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="titulo desc" font-family="system-ui, 'Noto Sans', 'DejaVu Sans', sans-serif">
+  <title id="titulo">Cómo funciona Deialdi</title>
+  <desc id="desc">Las plazas salen de las webs oficiales, GitHub las descarga y ordena cada día, Cloudflare guarda la web y el móvil la muestra. Si algo falla, se queda la web anterior.</desc>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#0b6b4f" />
+    </marker>
+    <marker id="punta-aviso" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect width="1400" height="900" fill="#f3f6f4" />
+  <text x="60" y="78" font-size="40" font-weight="700" fill="#1b211e">Cómo funciona Deialdi</text>
+  <text x="60" y="116" font-size="22" fill="#55605a">De la web oficial a tu móvil, una vez al día</text>
+
+  <!-- 1. Edificio oficial -->
+  <g stroke="#1b211e" stroke-width="4" stroke-linejoin="round">
+    <path d="M70 280 180 210 290 280z" fill="#f2c14e" />
+    <rect x="80" y="280" width="200" height="22" fill="#fff" />
+    <rect x="98" y="302" width="26" height="104" fill="#fff" />
+    <rect x="145" y="302" width="26" height="104" fill="#fff" />
+    <rect x="191" y="302" width="26" height="104" fill="#fff" />
+    <rect x="238" y="302" width="26" height="104" fill="#fff" />
+    <rect x="68" y="406" width="224" height="24" fill="#f2c14e" />
+  </g>
+
+  <!-- 2. Engranaje y reloj: tarea diaria -->
+  <g transform="translate(530 320)">
+    <g fill="#0b6b4f">
+      <rect x="-17" y="-112" width="34" height="224" rx="6" />
+      <rect x="-17" y="-112" width="34" height="224" rx="6" transform="rotate(45)" />
+      <rect x="-17" y="-112" width="34" height="224" rx="6" transform="rotate(90)" />
+      <rect x="-17" y="-112" width="34" height="224" rx="6" transform="rotate(135)" />
+      <circle r="90" />
+    </g>
+    <circle r="62" fill="#fff" />
+    <path d="M0-42V0L28 18" fill="none" stroke="#1b211e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle r="7" fill="#1b211e" />
+  </g>
+
+  <!-- 3. Nube con la web -->
+  <g stroke="#1b211e" stroke-width="4" stroke-linejoin="round">
+    <path d="M790 412a56 56 0 0 1-4-112 82 82 0 0 1 154-32 66 66 0 0 1 60 144z" fill="#cfe5f5" />
+    <rect x="824" y="306" width="132" height="84" rx="8" fill="#fff" />
+    <path d="M824 328H956" />
+  </g>
+  <g fill="#0b6b4f">
+    <rect x="840" y="342" width="58" height="9" rx="4" />
+    <rect x="840" y="360" width="96" height="9" rx="4" opacity=".45" />
+  </g>
+
+  <!-- 4. Móvil -->
+  <g>
+    <rect x="1160" y="200" width="136" height="236" rx="20" fill="#1b211e" />
+    <rect x="1170" y="216" width="116" height="200" rx="8" fill="#fff" />
+    <g fill="#e3efe9">
+      <rect x="1180" y="228" width="96" height="50" rx="7" />
+      <rect x="1180" y="288" width="96" height="50" rx="7" />
+      <rect x="1180" y="348" width="96" height="50" rx="7" />
+    </g>
+    <g fill="#0b6b4f">
+      <rect x="1190" y="240" width="54" height="8" rx="4" />
+      <rect x="1190" y="300" width="54" height="8" rx="4" />
+      <rect x="1190" y="360" width="54" height="8" rx="4" />
+    </g>
+    <g fill="#9db0a6">
+      <rect x="1190" y="257" width="40" height="7" rx="3" />
+      <rect x="1190" y="317" width="40" height="7" rx="3" />
+      <rect x="1190" y="377" width="40" height="7" rx="3" />
+    </g>
+    <path d="M1251 256l7 7 12-14M1251 316l7 7 12-14" fill="none" stroke="#0b6b4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Flechas -->
+  <g stroke="#0b6b4f" stroke-width="7" fill="none" marker-end="url(#punta)">
+    <path d="M312 320H396" />
+    <path d="M660 320H716" />
+    <path d="M1050 320H1136" />
+  </g>
+
+  <!-- Textos -->
+  <g text-anchor="middle" fill="#1b211e">
+    <g font-size="26" font-weight="700">
+      <text x="180" y="490">1. Webs oficiales</text>
+      <text x="530" y="490">2. GitHub</text>
+      <text x="890" y="490">3. Cloudflare</text>
+      <text x="1228" y="490">4. Tu móvil</text>
+    </g>
+    <g font-size="20" fill="#55605a">
+      <text x="180" y="522">Publican las plazas</text>
+      <text x="530" y="522">Las descarga, revisa y ordena</text>
+      <text x="890" y="522">Guarda la web ya hecha</text>
+      <text x="1228" y="522">Te enseña las que encajan</text>
+    </g>
+  </g>
+
+  <!-- Qué pasa si falla -->
+  <path d="M530 548V612" stroke="#b45309" stroke-width="6" stroke-dasharray="12 9" fill="none" marker-end="url(#punta-aviso)" />
+  <g transform="translate(60 630)">
+    <rect width="620" height="200" rx="16" fill="#fff" stroke="#b45309" stroke-width="3" />
+    <path d="M100 48 158 150H42z" fill="#f2c14e" stroke="#1b211e" stroke-width="4" stroke-linejoin="round" />
+    <path d="M100 82V114" stroke="#1b211e" stroke-width="8" stroke-linecap="round" />
+    <circle cx="100" cy="133" r="5" fill="#1b211e" />
+    <text x="195" y="78" font-size="25" font-weight="700" fill="#1b211e">Si los datos llegan mal</text>
+    <g font-size="20" fill="#55605a">
+      <text x="195" y="114">No se publica nada nuevo.</text>
+      <text x="195" y="144">Sigue la web anterior, con su fecha.</text>
+    </g>
+  </g>
+
+  <!-- Privacidad -->
+  <path d="M1228 548V612" stroke="#0b6b4f" stroke-width="6" fill="none" marker-end="url(#punta)" />
+  <g transform="translate(720 630)">
+    <rect width="620" height="200" rx="16" fill="#fff" stroke="#0b6b4f" stroke-width="3" />
+    <path d="M72 94V74a28 28 0 0 1 56 0V94" fill="none" stroke="#1b211e" stroke-width="9" />
+    <rect x="54" y="92" width="92" height="68" rx="10" fill="#0b6b4f" stroke="#1b211e" stroke-width="4" />
+    <circle cx="100" cy="120" r="8" fill="#fff" />
+    <path d="M100 122V140" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+    <text x="195" y="78" font-size="25" font-weight="700" fill="#1b211e">Tu perfil no sale del móvil</text>
+    <g font-size="20" fill="#55605a">
+      <text x="195" y="114">Titulación, euskera, zona y favoritas</text>
+      <text x="195" y="144">se guardan solo en tu dispositivo.</text>
+    </g>
+  </g>
+</svg>

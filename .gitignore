@@ -25,3 +25,9 @@ coverage/
 # Ajustes personales de Claude Code
 .claude/settings.local.json
 .claude/.cc-writes/
+
+# Generados por Astro y las pruebas en navegador
+.astro/
+.playwright/
+playwright-report/
+test-results/

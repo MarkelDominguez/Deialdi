@@ -1,0 +1,21 @@
+{
+  "nivel": "Expuesto",
+  "comprobaciones": {
+    "formato": "npx prettier --check .",
+    "lint": "npx eslint . --max-warnings 0",
+    "tipos": "npm run tipos",
+    "unitarias": "npx vitest run --dir tests/unitarias",
+    "integracion": "npx vitest run --dir tests/integracion",
+    "compilacion": "npm run build",
+    "cobertura": "npx vitest run --dir tests/unitarias --coverage --coverage.thresholds.lines=80",
+    "dependencias": "npm audit --audit-level=high",
+    "migraciones": { "no_aplica": "El proyecto no tiene base de datos." },
+    "extremo_a_extremo": "PLAYWRIGHT_BROWSERS_PATH=.playwright npx playwright test inicio",
+    "seguridad": "npx vitest run --dir tests/seguridad",
+    "rendimiento": "npx vitest run --dir tests/rendimiento",
+    "accesibilidad": "PLAYWRIGHT_BROWSERS_PATH=.playwright npx playwright test accesibilidad",
+    "recuperacion": {
+      "no_aplica": "No guarda datos propios: las convocatorias se regeneran desde la fuente oficial."
+    }
+  }
+}
