@@ -1,7 +1,13 @@
-import type { NivelEstudios, Zona } from '../datos/tipos.ts';
+import type { Fuente, NivelEstudios, Zona } from '../datos/tipos.ts';
 
 export const IDIOMAS = ['es', 'eu'] as const;
 export type Idioma = (typeof IDIOMAS)[number];
+
+export const NOMBRE_FUENTE: Record<Fuente, string> = {
+  ivap: 'IVAP',
+  gazteaukera: 'Gazteaukera',
+  euskadi: 'Euskadi.eus',
+};
 
 interface Textos {
   nombreIdioma: string;
@@ -33,7 +39,17 @@ interface Textos {
   convocatorias: (n: number) => string;
   resumen: (si: number, duda: number, no: number, estatales: number) => string;
 
+  guardar: string;
+  guardada: string;
+  verGuardadas: (n: number) => string;
+  volverALista: string;
+  tituloGuardadas: string;
+  guardadas: (n: number) => string;
+  noSeGuarda: string;
+
   finDePlazo: string;
+  plazoCerrado: string;
+  yaNoAparece: string;
   sinFecha: string;
   plazoSinConfirmar: string;
   quedan: (dias: number) => string;
@@ -96,7 +112,18 @@ export const TEXTOS: Record<Idioma, Textos> = {
     resumen: (si, duda, no, estatales) =>
       `Encajan: ${si}. Podrían encajar: ${duda}. ${estatales > 0 ? `Estatales ocultas: ${estatales}. ` : ''}No encajan y no se muestran: ${no}.`,
 
+    guardar: 'Guardar',
+    guardada: 'Guardada',
+    verGuardadas: (n) => `Ver guardadas (${n})`,
+    volverALista: 'Volver a la lista',
+    tituloGuardadas: 'Plazas guardadas',
+    guardadas: (n) => (n === 0 ? 'No tienes plazas guardadas.' : `Guardadas: ${n}`),
+    noSeGuarda:
+      'Tu navegador no deja guardar datos. Perderás las plazas guardadas al cerrar o recargar la página.',
+
     finDePlazo: 'Fin de plazo',
+    plazoCerrado: 'Plazo cerrado',
+    yaNoAparece: 'Ya no aparece en la fuente',
     sinFecha: 'Sin fecha',
     plazoSinConfirmar: 'Plazo sin confirmar',
     quedan: (d) =>
@@ -172,7 +199,18 @@ export const TEXTOS: Record<Idioma, Textos> = {
     resumen: (si, duda, no, estatales) =>
       `Bat datoz: ${si}. Bat etor litezke: ${duda}. ${estatales > 0 ? `Estatukoak, ezkutuan: ${estatales}. ` : ''}Ez datoz bat, eta ez dira erakusten: ${no}.`,
 
+    guardar: 'Gorde',
+    guardada: 'Gordeta',
+    verGuardadas: (n) => `Ikusi gordetakoak (${n})`,
+    volverALista: 'Itzuli zerrendara',
+    tituloGuardadas: 'Gordetako plazak',
+    guardadas: (n) => (n === 0 ? 'Ez duzu plazarik gordeta.' : `Gordetakoak: ${n}`),
+    noSeGuarda:
+      'Zure nabigatzaileak ez du datuak gordetzen uzten. Orria ixtean edo berriz kargatzean, gordetako plazak galduko dituzu.',
+
     finDePlazo: 'Epearen amaiera',
+    plazoCerrado: 'Epea itxita',
+    yaNoAparece: 'Jada ez da iturrian agertzen',
     sinFecha: 'Datarik ez',
     plazoSinConfirmar: 'Epea baieztatu gabe',
     quedan: (d) =>

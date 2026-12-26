@@ -75,7 +75,9 @@ const { plazas, generado } = cargarConvocatorias();
       </form>
     </details>
 
-    <div class="resultados">
+    <div class="resultados" id="resultados">
+      <button id="ver-guardadas" type="button" hidden></button>
+      <p id="aviso-guardar" role="alert"></p>
       <p id="resumen" role="status">
         {t.convocatorias(plazas.length)}
       </p>
@@ -102,6 +104,22 @@ const { plazas, generado } = cargarConvocatorias();
       </section>
     </div>
   </div>
+
+  <template id="plantilla-guardada">
+    <li class="plaza">
+      <p class="cierre">
+        <span class="fecha"></span>
+        <span class="queda"></span>
+      </p>
+      <div class="cuerpo">
+        <h3></h3>
+        <p class="organismo" lang="es"></p>
+        <p class="enlaces">
+          <button class="guardar" type="button"></button>
+        </p>
+      </div>
+    </li>
+  </template>
 </Base>
 
 <script>
@@ -178,7 +196,8 @@ const { plazas, generado } = cargarConvocatorias();
     border: 0;
   }
   select,
-  button {
+  form button,
+  #ver-guardadas {
     width: 100%;
     min-height: 2.75rem;
     padding: 0 0.75rem;
@@ -189,12 +208,14 @@ const { plazas, generado } = cargarConvocatorias();
     font: inherit;
     font-weight: 400;
   }
-  button {
+  form button,
+  #ver-guardadas {
     color: var(--acento);
     font-weight: 600;
     cursor: pointer;
   }
-  button:active {
+  form button:active,
+  #ver-guardadas:active {
     background: var(--linea);
   }
   .zonas {
@@ -218,6 +239,13 @@ const { plazas, generado } = cargarConvocatorias();
   .resultados {
     margin-top: 1.5rem;
   }
+  #ver-guardadas {
+    margin-bottom: 1.25rem;
+  }
+  #aviso-guardar:not(:empty) {
+    margin-bottom: 1.25rem;
+    color: var(--urgente);
+  }
   #resumen {
     font-weight: 600;
   }
@@ -237,7 +265,8 @@ const { plazas, generado } = cargarConvocatorias();
 
   @media (hover: hover) and (pointer: fine) {
     select:hover,
-    button:hover {
+    form button:hover,
+    #ver-guardadas:hover {
       border-color: var(--acento);
     }
   }
@@ -254,6 +283,9 @@ const { plazas, generado } = cargarConvocatorias();
     }
     .resultados {
       margin-top: 0;
+    }
+    #ver-guardadas {
+      width: auto;
     }
     .zonas {
       display: grid;

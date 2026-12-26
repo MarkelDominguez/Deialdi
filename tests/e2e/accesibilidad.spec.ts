@@ -14,6 +14,10 @@ for (const ruta of ['/', '/eu/']) {
       await page.locator('[value=bizkaia]').check();
       await page.locator('details:visible summary').last().click();
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+      await page.locator('.guardar:visible').first().click();
+      await page.locator('#ver-guardadas').click();
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     });
   }
 }

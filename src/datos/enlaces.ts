@@ -2,8 +2,10 @@ const DOMINIOS_OFICIALES = ['euskadi.eus', 'araba.eus', 'bizkaia.eus', 'gipuzkoa
 
 /** Devuelve la dirección completa si es https y de un dominio oficial; si no, null. */
 export function enlaceOficial(direccion: string, base = 'https://www.euskadi.eus'): string | null {
-  const url = URL.parse(direccion.replaceAll('&amp;', '&'), base);
-  if (!url || url.protocol !== 'https:' || url.username || url.password || url.port) return null;
+  const completa = direccion.replaceAll('&amp;', '&');
+  if (!URL.canParse(completa, base)) return null;
+  const url = new URL(completa, base);
+  if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
   const oficial = DOMINIOS_OFICIALES.some(
     (d) => url.hostname === d || url.hostname.endsWith(`.${d}`),
   );

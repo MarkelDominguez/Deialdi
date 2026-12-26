@@ -23,7 +23,7 @@ describe('web generada', () => {
       expect(html).toContain(`<html lang="${idioma}"`);
       expect(html).toContain(`href="${otra}"`);
       for (const texto of textos) expect(html).toContain(texto);
-      expect(html.match(/<li class="plaza"/g)).toHaveLength(10);
+      expect(html.match(/<li class="plaza" data-filtro=/g)).toHaveLength(10);
     },
   );
 

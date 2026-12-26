@@ -62,6 +62,7 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - Un título superior sirve para plazas que piden menos. Se compara el nivel de estudios, no la carrera concreta: la página pide comprobarlo en la ficha.
 - Al filtrar por zona, las del Gobierno Vasco sin destino concreto salen como «podrían encajar». Las estatales se ocultan salvo que se marque «Incluir plazas estatales», y el recuento dice cuántas hay ocultas. Lo decidió Markel, sabiendo que alguna podría tener destino en Euskadi.
 - El perfil se guarda en el dispositivo (`localStorage`, clave `deialdi-perfil`). Sin JavaScript se ve la lista completa, sin filtros.
+- **Favoritas:** se guardan en el dispositivo (clave `deialdi-guardadas`), con título, organismo, plazo y enlaces. Así se ven aunque la plaza ya no esté en los datos. Las cerradas siguen ahí hasta que la persona las quita, por decisión de Markel. No hay avisos de plazo: exigirían un plan nuevo.
 - Las pruebas usan `tests/datos/convocatorias.json`: convocatorias públicas reales y casos difíciles. La web real usa `datos/convocatorias.json`.
 
 ## Seguridad
