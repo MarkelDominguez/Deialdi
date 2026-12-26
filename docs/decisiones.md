@@ -75,6 +75,12 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - La clave de Cloudflare se guarda en los secretos de GitHub y solo permite publicar esta web.
 - Si los datos llegan vacíos, incompletos o con un formato distinto, no se publica: sigue la versión anterior.
 
+## Comprobaciones en GitHub
+
+- Cada vez que se sube código, `.github/workflows/comprobaciones.yml` ejecuta las órdenes de `comprobaciones.json` con `scripts/comprobar.ts`. Es la misma lista que usa el equipo de Markel.
+- La búsqueda de claves del comprobador del equipo no está en esa lista: se hace antes de cada commit, no en GitHub.
+- Solo tiene permiso para leer el código y no usa claves. Las acciones oficiales van fijadas por su identificador: checkout 7.0.1 y setup-node 7.2.0, consultadas el 2026-12-26.
+
 ## Pendiente de comprobar
 
 - Las tareas programadas de GitHub solo se ejecutan desde la rama predeterminada, pueden retrasarse y, en repositorios públicos, se desactivan tras 60 días sin actividad. Hay que decidir la rama predeterminada y montar una alerta externa.
