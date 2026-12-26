@@ -37,7 +37,7 @@ export function carpetaDe(registro: Registro): string {
   return new URL(registro.physicalUrl).pathname.split('/').at(-3) ?? '';
 }
 
-function numeroDe(vacantes: string, titulo: string): number | null {
+export function numeroDe(vacantes: string, titulo: string): number | null {
   const n =
     /^\d+$/.exec(vacantes.trim())?.[0] ??
     /^(\d{1,3}(?:\.\d{3})+|\d+) (?:plaza|puesto|vacante)/.exec(titulo)?.[1];
@@ -45,10 +45,10 @@ function numeroDe(vacantes: string, titulo: string): number | null {
 }
 
 export function aPlaza(r: Registro, hoy: string): Plaza {
-  const nombre = aTexto(r.documentName);
-  const titulo = /^empleo_publico_\d+$/.test(nombre) ? null : nombre;
   const organismo = aTexto(r.rrhhSponsor);
   const fuente = fuenteDe(r);
+  // En Gazteaukera el nombre del catálogo suele ser el de otra plaza: solo vale el de la ficha.
+  const titulo = fuente === 'gazteaukera' ? null : aTexto(r.documentName);
   const fin = aFechaIso(r.rrhhEndDate);
   return {
     id: `${fuente}-${carpetaDe(r)}`,
@@ -56,7 +56,7 @@ export function aPlaza(r: Registro, hoy: string): Plaza {
     organismo,
     zona: leerZona(organismo, [r.rrhhTerritory, r.territory]),
     municipio: aTexto(r.municipality),
-    numeroPlazas: numeroDe(r.rrhhVacancies, titulo ?? ''),
+    numeroPlazas: titulo === null ? null : numeroDe(r.rrhhVacancies, titulo),
     tipo: aTexto(r.rrhhType),
     grupo: '',
     inicio: aFechaIso(r.rrhhStartDate),

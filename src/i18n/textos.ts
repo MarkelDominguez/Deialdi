@@ -100,7 +100,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
     abre: (f) => `Se abre el ${f}`,
     plazosDistintos: (f) => `Las fuentes dan plazos distintos (${f}). Mostramos el más temprano.`,
 
-    sinTitulo: 'Convocatoria sin título en la fuente',
+    sinTitulo: 'Título sin confirmar',
     plazas: (n) => (n === 1 ? '1 plaza' : `${n.toLocaleString('es')} plazas`),
     estudios: 'Estudios',
     euskera: 'Euskera',
@@ -179,7 +179,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
     plazosDistintos: (f) =>
       `Iturriek epe desberdinak ematen dituzte (${f}). Lehenena erakusten dugu.`,
 
-    sinTitulo: 'Iturrian izenbururik gabeko deialdia',
+    sinTitulo: 'Izenburua baieztatu gabe',
     plazas: (n) => (n === 1 ? 'Plaza 1' : `${n.toLocaleString('es')} plaza`),
     estudios: 'Ikasketak',
     euskera: 'Euskara',

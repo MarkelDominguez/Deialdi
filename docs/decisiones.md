@@ -33,10 +33,10 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 ## Datos
 
 - Fuente principal: catálogo «OPE de otras administraciones públicas vascas» de Open Data Euskadi (CC BY 4.0: hay que citar la fuente).
-- Reúne dos orígenes. Las fichas del **IVAP** revisadas traen titulación y perfil de euskera, como texto. Las de **Gazteaukera** no traen requisitos.
+- Reúne dos orígenes. Las fichas del **IVAP** revisadas traen titulación y perfil de euskera, como texto. Las de **Gazteaukera** no traen requisitos en los datos abiertos; sus páginas web, sí.
 - El catálogo de la Administración Autonómica se descarta: 5 registros, el último de 2018.
 - Hay plazas repetidas con plazos distintos. Se unirán, se mostrará el plazo más temprano y se avisará de la diferencia.
-- Medido el 2026-12-26: 9.353 registros desde 2013 y 145 con el plazo abierto. Tras quitar las de fuera y unir repetidas quedan 116: 36 traen requisitos.
+- Medido el 2026-12-26: 9.353 registros desde 2013 y 145 con el plazo abierto. Tras quitar las de fuera y unir repetidas quedan 107.
 
 ### Reglas al preparar los datos
 
@@ -46,7 +46,8 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - **Zona:** se quitan las de otros territorios, salvo las de ministerios («estatal»), cuyo destino puede ser Euskadi. Si la fuente no dice dónde es, se muestra «sin confirmar»: por eso puede aparecer alguna de fuera.
 - **Sin plazo:** se muestran si se publicaron en el último año o no se sabe cuándo. Las más antiguas se quitan: hay fichas de 2013 que nunca tuvieron plazo.
 - **Freno:** no se genera nada si el catálogo trae menos de 5.000 registros, si más del 2 % tiene un formato inesperado o si falla más del 25 % de las fichas consultadas.
-- **Error de la fuente:** la ficha `empleo_publico_1796033995779` es de arquitectura en el catálogo y de medicina en su detalle. Se usa el título del catálogo y siempre se enlaza a la fuente.
+- **Título, cantidad y plazo:** se toman de la ficha de cada plaza. En Gazteaukera, el título del catálogo era de otra plaza o de otra cantidad en 68 de 98 fichas (2026-12-26). Si su ficha no se puede leer, la plaza sale con el «título sin confirmar».
+- **Cantidades distintas:** al unir una pareja vale la del IVAP. Hay un caso: traductores de la Diputación de Bizkaia, 4 en el IVAP y 5 en Gazteaukera, que incluye una reservada.
 - No hay fecha de examen ni listas en las fichas revisadas: quedan fuera de la primera versión.
 
 ## Pantalla de plazas
@@ -78,5 +79,5 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 
 Registro para la memoria del concurso.
 
-- **Markel:** idea y problema que resuelve, público, prioridad del móvil, criterio para elegir herramientas y aprobación del plan (2026-12-26). Acepta mostrar las fichas sin plazo solo si se publicaron en el último año.
+- **Markel:** idea y problema que resuelve, público, prioridad del móvil, criterio para elegir herramientas y aprobación del plan (2026-12-26). Acepta mostrar las fichas sin plazo solo si se publicaron en el último año. Al revisar la lista detectó que los títulos y las cantidades no coincidían con los enlaces.
 - **Claude Code (IA):** análisis de los datos y las bases, propuesta técnica, este documento y el esquema.

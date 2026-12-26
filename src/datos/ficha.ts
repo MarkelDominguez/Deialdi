@@ -1,6 +1,8 @@
 import { XMLParser } from 'fast-xml-parser';
 import { z } from 'zod';
+import { numeroDe } from './catalogo.ts';
 import { enlacesDeHtml } from './enlaces.ts';
+import { aFechaIso } from './fechas.ts';
 import { leerEuskera, leerTitulacion } from './requisitos.ts';
 import { aTexto } from './texto.ts';
 import type { Plaza } from './tipos.ts';
@@ -19,6 +21,8 @@ const conNombre = z
 
 const esquemaFicha = z.object({
   title: texto,
+  vacancies: texto,
+  endDate: texto,
   group: texto,
   linguistic_profile: texto,
   qualification: texto,
@@ -39,14 +43,19 @@ export function leerFicha(bytes: Uint8Array) {
   return esquemaFicha.parse(rrhh ?? gazteaukeraIndexableRRHHPosition);
 }
 
-/** Añade a la plaza lo que solo está en su ficha detallada. */
+/** Completa la plaza con su ficha, que es lo que se ve al abrir el enlace: si difieren, manda ella. */
 export function completar(plaza: Plaza, bytes: Uint8Array, hoy: string): Plaza {
   const f = leerFicha(bytes);
   const grupo = aTexto(f.group);
+  const titulo = aTexto(f.title) || plaza.titulo;
+  const fin = aFechaIso(f.endDate.trim()) ?? plaza.fin;
   const zona = leerZona(plaza.organismo, [aTexto(f.territory.name), aTexto(f.region.name)]);
   return {
     ...plaza,
-    titulo: plaza.titulo ?? (aTexto(f.title) || null),
+    titulo,
+    numeroPlazas: numeroDe(aTexto(f.vacancies), titulo ?? '') ?? plaza.numeroPlazas,
+    fin,
+    fuentes: plaza.fuentes.map((fuente) => ({ ...fuente, fin })),
     zona: plaza.zona === 'sin-confirmar' ? zona : plaza.zona,
     // «Barakaldo | Diseminado»: la segunda parte es el barrio.
     municipio: plaza.municipio || (aTexto(f.town.name).split('|')[0] ?? '').trim(),

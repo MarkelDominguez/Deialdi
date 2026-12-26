@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { aPlaza, carpetaDe, esquemaRegistro, fuenteDe, type Registro } from './catalogo.ts';
+import { aPlaza, carpetaDe, esquemaRegistro, type Registro } from './catalogo.ts';
 import { unirRepetidas } from './duplicados.ts';
 import { aFechaIso, diaEnEuskadi, diasEntre } from './fechas.ts';
 import { completar } from './ficha.ts';
@@ -32,9 +32,10 @@ export async function generar(
   const avisos: string[] = [];
   const registros = validar(await leer(URL_CATALOGO), minimo, avisos);
 
+  const abierta = ({ zona, fin }: Plaza) => zona !== 'fuera' && (fin === null || fin >= hoy);
   const candidatas = registros
     .map((registro) => ({ registro, plaza: aPlaza(registro, hoy) }))
-    .filter(({ plaza }) => plaza.zona !== 'fuera' && (plaza.fin === null || plaza.fin >= hoy));
+    .filter(({ plaza }) => abierta(plaza));
 
   let pedidas = 0;
   let fallidas = 0;
@@ -63,8 +64,6 @@ export async function generar(
         (await intentar(registro.metadataXML, ultimaFecha, null));
       if (publicada && publicada < hoy && diasEntre(publicada, hoy) > DIAS_SIN_PLAZO) return null;
     }
-    // Las fichas de Gazteaukera no traen requisitos: solo interesan si falta el título.
-    if (fuenteDe(registro) === 'gazteaukera' && plaza.titulo !== null) return plaza;
     return intentar(registro.dataXML, (bytes) => completar(plaza, bytes, hoy), plaza);
   });
 
@@ -72,8 +71,8 @@ export async function generar(
     throw new Error(`No se han podido leer ${fallidas} de ${pedidas} fichas.`);
   }
 
-  // La ficha puede aclarar que una plaza es de fuera.
-  const visibles = unirRepetidas(plazas.filter((p) => p !== null && p.zona !== 'fuera') as Plaza[]);
+  // La ficha puede aclarar que una plaza es de fuera o que ya ha cerrado.
+  const visibles = unirRepetidas(plazas.filter((p) => p !== null && abierta(p)) as Plaza[]);
   if (visibles.length === 0) throw new Error('No ha quedado ninguna convocatoria abierta.');
   if (new Set(visibles.map((p) => p.id)).size !== visibles.length)
     throw new Error('Hay identificadores repetidos.');

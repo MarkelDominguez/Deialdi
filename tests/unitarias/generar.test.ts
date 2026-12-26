@@ -27,17 +27,24 @@ function registro(servidor: string, carpeta: string, cambios: Partial<Registro> 
 
 const enGazteaukera = (carpeta: string, cambios: Partial<Registro> = {}) =>
   registro(GAZ, carpeta, {
-    documentName: '2 plazas de Técnico/a medio (Igualdad) , en el Ayuntamiento de San Sebastián',
+    documentName: IGUALDAD,
     ...cambios,
   });
 
 const latin1 = (texto: string) => Uint8Array.from(texto, (c) => c.charCodeAt(0));
 const FICHA = latin1(
-  `<?xml version="1.0" encoding="ISO-8859-1"?><rrhh><title><![CDATA[Técnico/a]]></title><group><![CDATA[A2]]></group>` +
+  `<?xml version="1.0" encoding="ISO-8859-1"?><rrhh><title><![CDATA[Técnico/a medio/a (Igualdad)]]></title><group><![CDATA[A2]]></group>` +
     `<linguistic_profile><![CDATA[<p>C1C1 de car&#225;cter preceptivo.</p>]]></linguistic_profile>` +
     `<qualification><![CDATA[<p>Diplomatura en Educaci&#243;n Social</p>]]></qualification>` +
     `<town><code>1</code><name><![CDATA[Donostia / San Sebastián]]></name></town></rrhh>`,
 );
+
+/** Ficha de Gazteaukera: solo trae título, fechas y lugar. */
+const fichaGaz = (titulo: string, resto = '') =>
+  latin1(
+    `<gazteaukeraIndexableRRHHPosition><title><![CDATA[${titulo}]]></title>${resto}</gazteaukeraIndexableRRHHPosition>`,
+  );
+const IGUALDAD = '2 plazas de Técnico/a medio (Igualdad) , en el Ayuntamiento de San Sebastián';
 
 function ejecutar(registros: unknown[], archivos: Record<string, Uint8Array> = {}) {
   const leidas: string[] = [];
@@ -45,7 +52,8 @@ function ejecutar(registros: unknown[], archivos: Record<string, Uint8Array> = {
     async (url) => {
       leidas.push(url);
       if (url === URL_CATALOGO) return new TextEncoder().encode(JSON.stringify(registros));
-      const archivo = archivos[url] ?? (url.endsWith('/ficha') ? FICHA : undefined);
+      const normal = url.startsWith(GAZ) ? fichaGaz(IGUALDAD) : FICHA;
+      const archivo = archivos[url] ?? (url.endsWith('/ficha') ? normal : undefined);
       if (!archivo) throw new Error('respuesta 404');
       return archivo;
     },
@@ -115,24 +123,73 @@ describe('fichas detalladas', () => {
     expect(avisos).toHaveLength(1);
   });
 
-  it('en Gazteaukera solo pide la ficha si falta el título', async () => {
-    const { resultado, leidas } = ejecutar(
-      [
-        enGazteaukera('con'),
-        enGazteaukera('sin', { documentName: 'empleo_publico_1797663330790' }),
-      ],
-      {
-        [`${GAZ}/sin/ficha`]: latin1(
-          '<gazteaukeraIndexableRRHHPosition><title><![CDATA[1 plaza de Administrativo/a]]></title><town><![CDATA[Zalla]]></town></gazteaukeraIndexableRRHHPosition>',
-        ),
-      },
-    );
-    const { plazas } = await resultado;
-    expect(plazas.find((p) => p.id === 'gazteaukera-sin')).toMatchObject({
-      titulo: '1 plaza de Administrativo/a',
+  it('muestra el título y la cantidad de la ficha, no los del catálogo', async () => {
+    const { plazas } = await ejecutar(
+      [enGazteaukera('a', { documentName: '8 plazas de Arquitecto/a Técnico/a' })],
+      { [`${GAZ}/a/ficha`]: fichaGaz('1 plaza de Médico/a de Empresa', '<town>Zalla</town>') },
+    ).resultado;
+    expect(plazas[0]).toMatchObject({
+      titulo: '1 plaza de Médico/a de Empresa',
+      numeroPlazas: 1,
       municipio: 'Zalla',
     });
-    expect(leidas).toEqual([URL_CATALOGO, `${GAZ}/sin/ficha`]);
+  });
+
+  it('no arrastra la cantidad del catálogo si la ficha no la dice', async () => {
+    const { plazas } = await ejecutar([enGazteaukera('a')], {
+      [`${GAZ}/a/ficha`]: fichaGaz('Bolsa de empleo: peón/peona'),
+    }).resultado;
+    expect(plazas[0]).toMatchObject({ titulo: 'Bolsa de empleo: peón/peona', numeroPlazas: null });
+  });
+
+  it('en el IVAP toma la cantidad de las vacantes de la ficha', async () => {
+    const { plazas } = await ejecutar([registro(IVAP, 'a')], {
+      [`${IVAP}/a/ficha`]: latin1(
+        '<rrhh><title>Peón</title><vacancies><![CDATA[24]]></vacancies></rrhh>',
+      ),
+    }).resultado;
+    expect(plazas[0]).toMatchObject({ titulo: 'Peón', numeroPlazas: 24 });
+  });
+
+  it.each([
+    ['la ficha falla', latin1('<html>Error</html>')],
+    ['la ficha viene sin título', fichaGaz('')],
+  ])('en Gazteaukera, si %s, no da por bueno el título del catálogo', async (_, ficha) => {
+    const buenas = ['a', 'b', 'c', 'd'].map((c) => enGazteaukera(c));
+    const { plazas } = await ejecutar([...buenas, enGazteaukera('rota')], {
+      [`${GAZ}/rota/ficha`]: ficha,
+    }).resultado;
+    expect(plazas.find((p) => p.id === 'gazteaukera-rota')).toMatchObject({
+      titulo: null,
+      numeroPlazas: null,
+      fin: '2026-12-30',
+    });
+  });
+});
+
+describe('plazo de la ficha', () => {
+  const con = (fin: string) => ({
+    [`${IVAP}/a/ficha`]: latin1(`<rrhh><title>Peón</title><endDate>${fin}</endDate></rrhh>`),
+  });
+  const sinPlazo = registro(IVAP, 'a', { rrhhEndDate: '' });
+  const abierta = enGazteaukera('otra');
+
+  it('completa el que falta en el catálogo, también en su enlace', async () => {
+    const { plazas } = await ejecutar([sinPlazo], con('15/01/2027')).resultado;
+    expect(plazas[0]?.fin).toBe('2027-01-15');
+    expect(plazas[0]?.fuentes[0]?.fin).toBe('2027-01-15');
+  });
+
+  it('quita la que ya cerró según su ficha y deja la que cierra hoy', async () => {
+    const cerrada = await ejecutar([sinPlazo, abierta], con('25/12/2026')).resultado;
+    expect(cerrada.plazas.map((p) => p.id)).toEqual(['gazteaukera-otra']);
+    const hoy = await ejecutar([sinPlazo], con('26/12/2026')).resultado;
+    expect(hoy.plazas).toHaveLength(1);
+  });
+
+  it.each(['', '31/02/2027', 'Sin plazo'])('si dice «%s», vale el del catálogo', async (fin) => {
+    const { plazas } = await ejecutar([registro(IVAP, 'a')], con(fin)).resultado;
+    expect(plazas[0]?.fin).toBe('2026-12-30');
   });
 });
 
@@ -161,13 +218,27 @@ describe('plazas repetidas', () => {
   });
 
   it.each([
-    ['otro puesto', { documentName: '2 plazas de Técnico/a medio (Euskera)' }],
     ['otro organismo', { rrhhSponsor: 'Ayuntamiento de Errenteria' }],
     ['sin organismo', { rrhhSponsor: '' }],
     ['un plazo muy distinto', { rrhhEndDate: '30/01/2027' }],
   ])('no une si hay %s', async (_, cambios) => {
     const { plazas } = await ejecutar([registro(IVAP, 'a'), enGazteaukera('b', cambios)]).resultado;
     expect(plazas).toHaveLength(2);
+  });
+
+  it('forma las parejas con el título de la ficha, no con el del catálogo', async () => {
+    const { plazas } = await ejecutar(
+      [
+        registro(IVAP, 'a'),
+        enGazteaukera('b', { documentName: '1 plaza de Médico/a' }),
+        enGazteaukera('c'),
+      ],
+      { [`${GAZ}/c/ficha`]: fichaGaz('1 plaza de Médico/a de Empresa') },
+    ).resultado;
+    expect(plazas.map((p) => p.fuentes.map((f) => f.url.split('/').at(-3)))).toEqual([
+      ['c'],
+      ['a', 'b'],
+    ]);
   });
 
   it('si encajan varias, no une ninguna', async () => {
