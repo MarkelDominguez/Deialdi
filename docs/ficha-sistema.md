@@ -10,8 +10,8 @@ Estado: diseño aprobado, nada publicado. Actualizada el 2026-12-26.
 
 ## Cuentas y datos
 
-- **GitHub:** cuenta MarkelDominguez. **Cloudflare:** pendiente de crear, a nombre de Markel.
-- **Claves:** la de Cloudflare irá en los secretos de GitHub.
+- **GitHub:** cuenta MarkelDominguez. **Cloudflare:** cuenta de Markel, plan gratuito y sin tarjeta.
+- **Claves:** la de Cloudflare irá en los secretos del entorno `production` de GitHub. Pendiente de crear.
 - **Datos guardados:** convocatorias públicas, regeneradas cada día.
 - **Datos personales:** ninguno en nuestros sistemas. El perfil y las favoritas se quedan en el dispositivo; se pierden si se borran los datos del navegador. Cloudflare trata la dirección IP de las visitas para servir la web: un profesional debe confirmar qué hay que informar por el RGPD.
 

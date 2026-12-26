@@ -1,0 +1,81 @@
+# Publica en Cloudflare. Solo se lanza a mano y solo desde production.
+name: Publicar
+
+on:
+  workflow_dispatch:
+    inputs:
+      contenido:
+        description: Qué se publica
+        type: choice
+        options:
+          - en preparación
+          - web
+        default: en preparación
+
+permissions:
+  contents: read
+
+# Una publicación empezada se termina; la siguiente espera.
+concurrency:
+  group: publicar
+
+env:
+  DIRECCION: https://deialdi.empleo-euskadi.workers.dev
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/production'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Las claves están en este entorno de GitHub, que solo admite la rama production.
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+      - run: npm ci
+      - name: Instalar el navegador de pruebas
+        run: npx playwright install --with-deps --only-shell chromium
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: .playwright
+      - name: Pasar todas las pruebas
+        run: node scripts/comprobar.ts
+
+      - name: Preparar la página «En preparación»
+        if: inputs.contenido == 'en preparación'
+        run: |
+          rm -rf dist
+          mkdir dist
+          cp public/_headers dist/
+          sed "s/NUMERO/$GITHUB_RUN_NUMBER/" scripts/en-preparacion.html > dist/index.html
+
+      - name: Descargar las convocatorias
+        if: inputs.contenido == 'web'
+        shell: bash
+        run: npm run --silent datos 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Compilar y revisar la web
+        if: inputs.contenido == 'web'
+        run: npm run build && npx vitest run --dir tests/web-real && npx vitest run --dir tests/seguridad
+
+      - name: Publicar
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Comprobar que se ve lo publicado
+        shell: bash
+        run: |
+          for intento in {1..12}; do
+            if curl -sf --max-time 10 "$DIRECCION/" | cmp -s - dist/index.html &&
+              curl -sfI --max-time 10 "$DIRECCION/" | grep -qi '^strict-transport-security:'; then
+              echo "Publicado y comprobado: $DIRECCION" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$DIRECCION no muestra lo que se acaba de publicar"
+          exit 1

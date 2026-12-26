@@ -91,7 +91,10 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 
 - `wrangler.jsonc` publica solo los archivos de `dist/`, sin programa en el servidor. Las direcciones de prueba de cada versión están desactivadas porque serían visibles desde internet.
 - El ensayo de `main` se hace en el equipo de Markel con `npm run ensayo`: es gratis y no expone nada.
-- La clave de publicar la crea Markel, con permiso solo para este proyecto, y va directa a los secretos de GitHub.
+- Dirección: `https://deialdi.empleo-euskadi.workers.dev`. No se debe cambiar cuando haya usuarios: las plazas guardadas en cada dispositivo no pasan a otra dirección.
+- `.github/workflows/publicar.yml` publica a mano y solo desde `production`. Antes pasa todas las pruebas y después comprueba que la dirección real muestra lo publicado.
+- Permite publicar la web o una página de «En preparación», que viene elegida para no publicar la web por error y sirve para ensayar la vuelta atrás.
+- La clave de publicar la crea Markel, con permiso solo para este proyecto. Va directa a los secretos del entorno `production` de GitHub, que solo admite esa rama.
 - Wrangler 4.177.0 avisa de que Cloudflare recomienda ahora otra herramienta, `cf`. Se mantiene Wrangler, que cubre lo que hace falta; se revisará si deja de tener soporte.
 
 ## Pendiente de comprobar
