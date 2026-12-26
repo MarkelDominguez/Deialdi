@@ -31,3 +31,6 @@ coverage/
 .playwright/
 playwright-report/
 test-results/
+
+# Convocatorias descargadas: se regeneran cada día
+/datos/

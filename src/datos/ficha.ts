@@ -1,0 +1,58 @@
+import { XMLParser } from 'fast-xml-parser';
+import { z } from 'zod';
+import { enlacesDeHtml } from './enlaces.ts';
+import { leerEuskera, leerTitulacion } from './requisitos.ts';
+import { aTexto } from './texto.ts';
+import type { Plaza } from './tipos.ts';
+import { leerZona } from './zona.ts';
+
+const lector = new XMLParser({
+  parseTagValue: false,
+  processEntities: false,
+  ignoreAttributes: true,
+});
+const texto = z.string().default('');
+const conNombre = z
+  .object({ name: texto })
+  .or(z.string().transform((name) => ({ name })))
+  .default({ name: '' });
+
+const esquemaFicha = z.object({
+  title: texto,
+  group: texto,
+  linguistic_profile: texto,
+  qualification: texto,
+  vacancies_distribution: texto,
+  rules: texto,
+  region: conNombre,
+  territory: conNombre,
+  town: conNombre,
+});
+
+/** Las fichas declaran ISO-8859-1; windows-1252 lo incluye y añade comillas y rayas. */
+export function leerFicha(bytes: Uint8Array) {
+  const documento: unknown = lector.parse(new TextDecoder('windows-1252').decode(bytes));
+  const { rrhh, gazteaukeraIndexableRRHHPosition } = z
+    .object({ rrhh: z.unknown(), gazteaukeraIndexableRRHHPosition: z.unknown() })
+    .partial()
+    .parse(documento);
+  return esquemaFicha.parse(rrhh ?? gazteaukeraIndexableRRHHPosition);
+}
+
+/** Añade a la plaza lo que solo está en su ficha detallada. */
+export function completar(plaza: Plaza, bytes: Uint8Array, hoy: string): Plaza {
+  const f = leerFicha(bytes);
+  const grupo = aTexto(f.group);
+  const zona = leerZona(plaza.organismo, [aTexto(f.territory.name), aTexto(f.region.name)]);
+  return {
+    ...plaza,
+    titulo: plaza.titulo ?? (aTexto(f.title) || null),
+    zona: plaza.zona === 'sin-confirmar' ? zona : plaza.zona,
+    // «Barakaldo | Diseminado»: la segunda parte es el barrio.
+    municipio: plaza.municipio || (aTexto(f.town.name).split('|')[0] ?? '').trim(),
+    grupo,
+    titulacion: leerTitulacion(aTexto(f.qualification), grupo),
+    euskera: leerEuskera(aTexto(f.linguistic_profile), aTexto(f.vacancies_distribution), hoy),
+    bases: [...new Set([...plaza.bases, ...enlacesDeHtml(f.rules)])],
+  };
+}

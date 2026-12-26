@@ -36,6 +36,17 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - Reúne dos orígenes. Las fichas del **IVAP** revisadas traen titulación y perfil de euskera, como texto. Las de **Gazteaukera** no traen requisitos.
 - El catálogo de la Administración Autonómica se descarta: 5 registros, el último de 2018.
 - Hay plazas repetidas con plazos distintos. Se unirán, se mostrará el plazo más temprano y se avisará de la diferencia.
+- Medido el 2026-12-26: 9.353 registros desde 2013 y 145 con el plazo abierto. Tras quitar las de fuera y unir repetidas quedan 116: 36 traen requisitos.
+
+### Reglas al preparar los datos
+
+- **Repetidas:** se une una ficha del IVAP con una de Gazteaukera si coinciden organismo y puesto y sus plazos distan 7 días o menos. Si encajan varias, no se une ninguna. Se conservan los dos enlaces.
+- **Euskera:** solo es «exigido» si la ficha lo dice. Un nivel suelto («El C1C1.») queda «sin confirmar», con su nivel. Perfiles 1, 2, 3 y 4 equivalen a B1, B2, C1 y C2.
+- **Titulación:** se admiten todos los niveles que cita la ficha. Si no cita ninguno, se usa el grupo (A1, A2, C1…).
+- **Zona:** se quitan las de otros territorios, salvo las de ministerios («estatal»), cuyo destino puede ser Euskadi. Si la fuente no dice dónde es, se muestra «sin confirmar»: por eso puede aparecer alguna de fuera.
+- **Sin plazo:** se muestran si se publicaron en el último año o no se sabe cuándo. Las más antiguas se quitan: hay fichas de 2013 que nunca tuvieron plazo.
+- **Freno:** no se genera nada si el catálogo trae menos de 5.000 registros, si más del 2 % tiene un formato inesperado o si falla más del 25 % de las fichas consultadas.
+- **Error de la fuente:** la ficha `empleo_publico_1796033995779` es de arquitectura en el catálogo y de medicina en su detalle. Se usa el título del catálogo y siempre se enlaza a la fuente.
 - No hay fecha de examen ni listas en las fichas revisadas: quedan fuera de la primera versión.
 
 ## Seguridad
