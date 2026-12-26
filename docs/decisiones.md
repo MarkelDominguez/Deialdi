@@ -43,7 +43,7 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - Sin cuentas ni datos personales. El perfil se guarda solo en el dispositivo.
 - Los datos externos se validan y se muestran como texto. Solo se admiten enlaces `https` a dominios oficiales de una lista.
 - Cabeceras de seguridad en el archivo `_headers`, que Cloudflare aplica a los archivos estáticos.
-- La política de contenido (CSP) la genera Astro dentro de cada página estática. Comprobado al compilar el 2026-12-26; falta verla en un navegador.
+- La política de contenido (CSP) la genera Astro dentro de cada página estática. Comprobado al compilar y en Chromium el 2026-12-26: no bloquea nada de la propia web.
 - Astro 7.5.3 arrastra versiones con avisos de seguridad de `domutils` y `css-what`. Se fuerzan las corregidas en `overrides` de `package.json`; se quitará cuando Astro las incorpore.
 - La clave de Cloudflare se guarda en los secretos de GitHub y solo permite publicar esta web.
 - Si los datos llegan vacíos, incompletos o con un formato distinto, no se publica: sigue la versión anterior.
@@ -51,7 +51,6 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 ## Pendiente de comprobar
 
 - Las tareas programadas de GitHub solo se ejecutan desde la rama predeterminada, pueden retrasarse y, en repositorios públicos, se desactivan tras 60 días sin actividad. Hay que decidir la rama predeterminada y montar una alerta externa.
-- Pruebas en navegador (Playwright y accesibilidad): escritas, sin ejecutar hasta instalar el navegador de pruebas.
 - Traducción al euskera: provisional, la debe revisar una persona que lo domine.
 - Cómo montar el entorno de `main` sin que sea accesible desde internet.
 

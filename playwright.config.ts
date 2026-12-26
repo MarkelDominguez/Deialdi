@@ -11,7 +11,8 @@ export default defineConfig({
     { name: 'ordenador', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4321',
+    // Sin --ignore-lock, Astro pasa a segundo plano si lo lanza un asistente y Playwright lo da por cerrado.
+    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4321 --ignore-lock',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: false,
   },
