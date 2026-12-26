@@ -8,13 +8,19 @@ interface Props {
 
 const { idioma } = Astro.props;
 const t = TEXTOS[idioma];
+
+const CATALOGO =
+  'https://opendata.euskadi.eus/catalogo/-/oferta-publica-de-empleo-ope-de-otras-administraciones-publicas-vascas/';
+const LICENCIA = 'https://creativecommons.org/licenses/by/4.0/';
 ---
 
 <!doctype html>
 <html lang={idioma}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161a18" />
     <meta name="description" content={t.descripcion} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{t.titulo}</title>
@@ -43,6 +49,13 @@ const t = TEXTOS[idioma];
     <main id="contenido">
       <slot />
     </main>
+    <footer>
+      <p>{t.noOficial}</p>
+      <p>
+        <a href={CATALOGO}>{t.fuenteDatos}</a>
+        <a href={LICENCIA}>{t.licencia}</a>
+      </p>
+    </footer>
   </body>
 </html>
 
@@ -52,9 +65,30 @@ const t = TEXTOS[idioma];
     --fondo: light-dark(#fbfaf7, #161a18);
     --texto: light-dark(#1c2421, #eceeea);
     --acento: light-dark(#0b5d46, #7fd1b3);
+    --tenue: light-dark(#56615c, #a7b1ab);
+    --urgente: light-dark(#a33a12, #f0a37f);
+    --panel: light-dark(#eef1ec, #212724);
+    --linea: light-dark(#dcdfd8, #333a36);
+    --borde: light-dark(#7c8680, #77827c);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   * {
     box-sizing: border-box;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  dl,
+  dd {
+    margin: 0;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
   }
   body {
     margin: 0;
@@ -64,18 +98,34 @@ const t = TEXTOS[idioma];
       1.0625rem/1.6 system-ui,
       sans-serif;
   }
+  ::selection {
+    background: var(--acento);
+    color: var(--fondo);
+  }
   a {
     color: var(--acento);
+    text-underline-offset: 0.2em;
+  }
+  a,
+  button,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  a:active,
+  summary:active {
+    opacity: 0.6;
   }
   :focus-visible {
     outline: 3px solid var(--acento);
     outline-offset: 2px;
   }
   header,
-  main {
-    max-width: 44rem;
+  main,
+  footer {
+    max-width: 66rem;
     margin: 0 auto;
-    padding: 1rem;
+    padding: 1rem max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left));
   }
   header {
     display: flex;
@@ -84,7 +134,8 @@ const t = TEXTOS[idioma];
     justify-content: space-between;
     gap: 0.5rem 1rem;
   }
-  header a {
+  header a,
+  footer a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -97,6 +148,18 @@ const t = TEXTOS[idioma];
     color: inherit;
     font-weight: 600;
     text-decoration: none;
+  }
+  footer {
+    margin-top: 2rem;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+    color: var(--tenue);
+    font-size: 0.9375rem;
+  }
+  footer p {
+    max-width: 65ch;
+  }
+  footer a {
+    margin-right: 1.25rem;
   }
   .marca {
     font-size: 1.25rem;
@@ -113,8 +176,16 @@ const t = TEXTOS[idioma];
     padding: 0.5rem 1rem;
     background: var(--fondo);
   }
+  .oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   h1 {
-    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    font-size: 1.75rem;
     line-height: 1.2;
     text-wrap: balance;
   }

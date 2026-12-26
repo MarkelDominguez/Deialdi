@@ -1,29 +1,40 @@
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { cargarConvocatorias } from '../../src/datos/cargar.ts';
+import { compilar, DATOS_DE_PRUEBA } from '../compilar.ts';
 
 let salida: string;
 
 beforeAll(() => {
-  salida = mkdtempSync(join(tmpdir(), 'deialdi-'));
-  execFileSync('npx', ['astro', 'build', '--outDir', salida], {
-    env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', NODE_ENV: 'production' },
-    stdio: 'pipe',
-  });
+  salida = compilar(DATOS_DE_PRUEBA);
 }, 60_000);
 
 afterAll(() => rmSync(salida, { recursive: true, force: true }));
 
 describe('web generada', () => {
   it.each([
-    ['index.html', 'es', '/eu/', 'Todavía no hay convocatorias'],
-    ['eu/index.html', 'eu', '/', 'Oraindik ez dago deialdirik'],
-  ])('%s está en su idioma y enlaza al otro', (archivo, idioma, otraRuta, texto) => {
-    const html = readFileSync(join(salida, archivo), 'utf8');
-    expect(html).toContain(`<html lang="${idioma}"`);
-    expect(html).toContain(`href="${otraRuta}"`);
-    expect(html).toContain(texto);
+    ['index.html', 'es', '/eu/', 'Encargado/a electricista', '31 dic'],
+    ['eu/index.html', 'eu', '/', 'Encargado/a electricista', 'abe. 31'],
+  ])(
+    '%s está en su idioma, enlaza al otro y trae las plazas',
+    (archivo, idioma, otra, ...textos) => {
+      const html = readFileSync(join(salida, archivo), 'utf8');
+      expect(html).toContain(`<html lang="${idioma}"`);
+      expect(html).toContain(`href="${otra}"`);
+      for (const texto of textos) expect(html).toContain(texto);
+      expect(html.match(/<li class="plaza"/g)).toHaveLength(10);
+    },
+  );
+
+  it('cada plaza enlaza a su fuente oficial', () => {
+    const html = readFileSync(join(salida, 'index.html'), 'utf8');
+    for (const plaza of cargarConvocatorias(DATOS_DE_PRUEBA).plazas) {
+      for (const { url } of plaza.fuentes) expect(html).toContain(`href="${url}"`);
+    }
+  });
+
+  it('sin datos no se genera y dice qué hacer', () => {
+    expect(() => cargarConvocatorias('no-existe.json')).toThrow('npm run datos');
   });
 });

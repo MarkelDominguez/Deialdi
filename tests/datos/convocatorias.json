@@ -1,0 +1,319 @@
+{
+  "generado": "2026-12-26T06:12:32.201Z",
+  "plazas": [
+    {
+      "id": "gazteaukera-empleo_publico_1796811890536",
+      "titulo": "Dos plazas de preparador/a laboral",
+      "organismo": "INDESA",
+      "zona": "araba",
+      "municipio": "Vitoria-Gasteiz",
+      "numeroPlazas": null,
+      "tipo": "",
+      "grupo": "",
+      "inicio": "2026-12-09",
+      "fin": "2026-12-29",
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": [],
+        "texto": ""
+      },
+      "euskera": {
+        "estado": "sin-confirmar",
+        "niveles": [],
+        "texto": ""
+      },
+      "fuentes": [
+        {
+          "fuente": "gazteaukera",
+          "url": "https://www.gazteaukera.euskadi.eus/webgaz00-tramite3/es/contenidos/empleo_publico/empleo_publico_1796811890536/es_def/index.shtml",
+          "fin": "2026-12-29"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "id": "gazteaukera-empleo_publico_1796113800204",
+      "titulo": "68 plazas de Albañil, Calefactor/a, Carpintero/a, Costurero/a, Electricista, Fontanero/a, Grupo Auxiliar de la Función Administrativa, Operador/a de Máquinas de Impresión y Reproducción, Peluquero/a, Personal de Oficios Varios (Mantenimiento), Pintor/a, Tapicero/a, Técnico/a Auxiliar de Sistemas y Tecnologías de la Información, y Técnico/a de Alojamiento, en la Red Sanitaria Militar",
+      "organismo": "Ministerio de Defensa",
+      "zona": "estatal",
+      "municipio": "",
+      "numeroPlazas": 68,
+      "tipo": "",
+      "grupo": "",
+      "inicio": "2026-12-01",
+      "fin": "2026-12-31",
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": [],
+        "texto": ""
+      },
+      "euskera": {
+        "estado": "sin-confirmar",
+        "niveles": [],
+        "texto": ""
+      },
+      "fuentes": [
+        {
+          "fuente": "gazteaukera",
+          "url": "https://www.gazteaukera.euskadi.eus/webgaz00-tramite3/es/contenidos/empleo_publico/empleo_publico_1796113800204/es_def/index.shtml",
+          "fin": "2026-12-31"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "id": "ivap-encargad_electricist",
+      "titulo": "Encargado/a electricista",
+      "organismo": "Ayuntamiento de Ordizia",
+      "zona": "gipuzkoa",
+      "municipio": "Ordizia",
+      "numeroPlazas": 1,
+      "tipo": "Funcionaria/o",
+      "grupo": "C2",
+      "inicio": "2026-12-02",
+      "fin": "2026-12-31",
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": ["eso"],
+        "texto": "Graduado en Educación Secundaria Obligatoria (G.E.S.O.) o equivalente."
+      },
+      "euskera": {
+        "estado": "sin-confirmar",
+        "niveles": ["B2"],
+        "texto": "B2/B2."
+      },
+      "fuentes": [
+        {
+          "fuente": "ivap",
+          "url": "https://www.ivap.euskadi.eus/webivap00-a2enpleg/es/contenidos/empleo_publico/encargad_electricist/es_def/index.shtml",
+          "fin": "2026-12-31"
+        }
+      ],
+      "bases": ["https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/24/c2607548.pdf"]
+    },
+    {
+      "id": "ivap-inspectr_incendios",
+      "titulo": "Inspector o Inspectora de extinción de incendios",
+      "organismo": "Diputación Foral de Bizkaia",
+      "zona": "bizkaia",
+      "municipio": "",
+      "numeroPlazas": 1,
+      "tipo": "Funcionaria/o",
+      "grupo": "A1",
+      "inicio": "2026-12-03",
+      "fin": "2027-01-04",
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": ["universitarios"],
+        "texto": "Grado, Licenciatura, Ingeniería, Arquitectura o equivalente."
+      },
+      "euskera": {
+        "estado": "exigido",
+        "niveles": ["C1"],
+        "texto": "C1C1 de carácter preceptivo."
+      },
+      "fuentes": [
+        {
+          "fuente": "ivap",
+          "url": "https://www.ivap.euskadi.eus/webivap00-a2enpleg/es/contenidos/empleo_publico/inspectr_incendios/es_def/index.shtml",
+          "fin": "2027-01-04"
+        }
+      ],
+      "bases": ["https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/11/26/I-1360_cas.pdf"]
+    },
+    {
+      "id": "ivap-responsabl_organizacion",
+      "titulo": "Responsable de Organización, Recursos Humanos y Legal",
+      "organismo": "FUNDACIÓN VASCA DE INNOVACIÓN E INVESTIGACIÓN SANITARIA (BIOEF)",
+      "zona": "bizkaia",
+      "municipio": "Bilbao",
+      "numeroPlazas": 1,
+      "tipo": "Laboral fijo",
+      "grupo": "",
+      "inicio": "2026-12-04",
+      "fin": "2027-01-05",
+      "plazosDistintos": true,
+      "titulacion": {
+        "niveles": ["universitarios"],
+        "texto": "Título Superior clasificado en el Nivel 3 del Marco Español de Cualificaciones para la Educación Superior (MECES 3) en la rama de Ciencias Sociales y Jurídicas, en Psicología o en Ingeniería de organización industrial. Los títulos incluidos en cada una de estas ramas están recogidos en el Registro de Universidades, Centros y Títulos (RUCT)."
+      },
+      "euskera": {
+        "estado": "exigido",
+        "niveles": ["C1"],
+        "texto": "Se exige como requisito nivel C1 o equivalente. Únicamente se admitirá la acreditación del perfil lingüístico de euskera mediante la aportación de los correspondientes títulos y certificaciones expedidas por las Escuelas Oficiales de Idiomas o títulos homologados expedidos por otras entidades, en los niveles del Marco Común Europeo de Referencia de las lenguas."
+      },
+      "fuentes": [
+        {
+          "fuente": "ivap",
+          "url": "https://www.ivap.euskadi.eus/webivap00-a2enpleg/es/contenidos/empleo_publico/responsabl_organizacion/es_def/index.shtml",
+          "fin": "2027-01-05"
+        },
+        {
+          "fuente": "gazteaukera",
+          "url": "https://www.gazteaukera.euskadi.eus/webgaz00-tramite3/es/contenidos/empleo_publico/empleo_publico_1796381133629/es_def/index.shtml",
+          "fin": "2027-01-09"
+        }
+      ],
+      "bases": ["https://www.euskadi.eus/bopv2/datos/2026/12/2605191a.shtml"]
+    },
+    {
+      "id": "ivap-peon",
+      "titulo": "peón/a operario/a",
+      "organismo": "Ayuntamiento de Balmaseda",
+      "zona": "bizkaia",
+      "municipio": "Balmaseda",
+      "numeroPlazas": 2,
+      "tipo": "Laboral fijo",
+      "grupo": "",
+      "inicio": "2026-12-08",
+      "fin": "2027-01-08",
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": ["basicos"],
+        "texto": "Estar en posesión del certificado de escolaridad."
+      },
+      "euskera": {
+        "estado": "no-exigido",
+        "niveles": ["B1"],
+        "texto": "Perfil lingüístico 1 sin fecha de preceptividad."
+      },
+      "fuentes": [
+        {
+          "fuente": "ivap",
+          "url": "https://www.ivap.euskadi.eus/webivap00-a2enpleg/es/contenidos/empleo_publico/peon/es_def/index.shtml",
+          "fin": "2027-01-08"
+        }
+      ],
+      "bases": ["https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/12/01/II-6209_cas.pdf"]
+    },
+    {
+      "id": "gazteaukera-empleo_publico_1797924965592",
+      "titulo": "10 plazas de personal técnico de gestión y de administración y servicios (1 reservada a personas con discapacidad)",
+      "organismo": "UPV",
+      "zona": "sin-confirmar",
+      "municipio": "",
+      "numeroPlazas": 10,
+      "tipo": "",
+      "grupo": "",
+      "inicio": "2026-12-22",
+      "fin": "2027-01-11",
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": [],
+        "texto": ""
+      },
+      "euskera": {
+        "estado": "sin-confirmar",
+        "niveles": [],
+        "texto": ""
+      },
+      "fuentes": [
+        {
+          "fuente": "gazteaukera",
+          "url": "https://www.gazteaukera.euskadi.eus/webgaz00-tramite3/es/contenidos/empleo_publico/empleo_publico_1797924965592/es_def/index.shtml",
+          "fin": "2027-01-11"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "id": "gazteaukera-hostil",
+      "titulo": "<img src=x onerror=alert(1)> LarguísimoLarguísimoLarguísimoLarguísimoLarguísimoLarguísimoLarguísimoLarguísimoLarguísimoLarguísimoLarguísimoLarguísimo",
+      "organismo": "",
+      "zona": "araba",
+      "municipio": "Vitoria-Gasteiz",
+      "numeroPlazas": null,
+      "tipo": "",
+      "grupo": "",
+      "inicio": "2026-12-09",
+      "fin": "2027-01-20",
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": [],
+        "texto": ""
+      },
+      "euskera": {
+        "estado": "sin-confirmar",
+        "niveles": [],
+        "texto": ""
+      },
+      "fuentes": [
+        {
+          "fuente": "gazteaukera",
+          "url": "https://www.gazteaukera.euskadi.eus/webgaz00-tramite3/es/contenidos/empleo_publico/empleo_publico_1796811890536/es_def/index.shtml",
+          "fin": "2026-12-29"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "id": "ivap-2026_4_csf_ingurumen",
+      "titulo": "Escala de Medio Ambiente del Cuerpo Superior Facultativo",
+      "organismo": "Administración General de la Comunidad Autónoma de Euskadi y sus Organismos Autónomos.",
+      "zona": "euskadi",
+      "municipio": "",
+      "numeroPlazas": 32,
+      "tipo": "Funcionaria/o",
+      "grupo": "A1",
+      "inicio": "2027-01-07",
+      "fin": "2027-02-03",
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": ["universitarios"],
+        "texto": "Titulaciones grado, licenciatura o ingeniería de los siguientes campos de estudio: 051101 Biología 051202 Biotecnología 052101 Ciencias ambientales 053101 Química 053201 Ciencias del mar 053203 Geología 053301 Física 071101 Ingeniería química industrial 071201 Ingeniería medioambiental 071301 Ingeniería de la energía 071302 Ingeniería eléctrica 071404 Ingeniería electrónica industrial y automática 071502 Ingeniería en tecnologías industriales 071503 Ingeniería mecánica 071901 Ingeniería de organización industrial 072103 Ingeniería alimentaria 072301 Ingeniería textil 072401 Ingeniería de minas y energía 081102 Ingeniería agraria y agroalimentaria 081103 Ingeniería agrícola, agropecuaria y del medio rural 081201 Ingeniería horticultura y jardinería 082101 Ingeniería forestal y montes 084101 Veterinaria Las titulaciones comprendidas en cada campo de estudio son las que se determinan en el Anexo I del Decreto 197/2026, de 24 de noviembre, de modificación de los Decretos por los que se aprueban las relaciones de puestos de trabajo del personal funcionario y laboral de los Departamentos y Organismos Autónomos de la Administración Pública de la Comunidad Autónoma de Euskadi."
+      },
+      "euskera": {
+        "estado": "segun-plaza",
+        "niveles": ["C1", "C2"],
+        "texto": "En los puestos objeto de esta convocatoria pueden ser requisitos de provisión los perfiles lingüísticos de euskera 2, 3 y 4. El conocimiento del euskera es requisito de los puestos con fecha de preceptividad vencida."
+      },
+      "fuentes": [
+        {
+          "fuente": "ivap",
+          "url": "https://www.ivap.euskadi.eus/webivap00-a2enpleg/es/contenidos/empleo_publico/2026_4_csf_ingurumen/es_def/index.shtml",
+          "fin": "2027-02-03"
+        },
+        {
+          "fuente": "gazteaukera",
+          "url": "https://www.gazteaukera.euskadi.eus/webgaz00-tramite3/es/contenidos/empleo_publico/empleo_publico_1798023858270/es_def/index.shtml",
+          "fin": "2027-02-03"
+        }
+      ],
+      "bases": [
+        "https://www.euskadi.eus/bopv2/datos/2026/05/2601804a.pdf",
+        "https://www.euskadi.eus/bopv2/datos/2026/12/2605421a.pdf"
+      ]
+    },
+    {
+      "id": "gazteaukera-empleo_publico_1792655174975",
+      "titulo": "Bolsa de empleo: limpiadores/as de edificios municipales: Ayuntamiento de Elgeta",
+      "organismo": "",
+      "zona": "sin-confirmar",
+      "municipio": "",
+      "numeroPlazas": null,
+      "tipo": "",
+      "grupo": "",
+      "inicio": null,
+      "fin": null,
+      "plazosDistintos": false,
+      "titulacion": {
+        "niveles": [],
+        "texto": ""
+      },
+      "euskera": {
+        "estado": "sin-confirmar",
+        "niveles": [],
+        "texto": ""
+      },
+      "fuentes": [
+        {
+          "fuente": "gazteaukera",
+          "url": "https://www.gazteaukera.euskadi.eus/webgaz00-tramite3/es/contenidos/empleo_publico/empleo_publico_1792655174975/es_def/index.shtml",
+          "fin": null
+        }
+      ],
+      "bases": []
+    }
+  ],
+  "avisos": []
+}

@@ -4,7 +4,7 @@ Estado: diseño aprobado, nada publicado. Actualizada el 2026-12-26.
 
 ## Dónde funciona y qué necesita
 
-- **Usuarios:** navegador de móvil u ordenador. Versiones mínimas: desconocidas, se fijarán con las pruebas.
+- **Usuarios:** navegador de móvil u ordenador. Versiones mínimas estimadas por las funciones que usa: Chrome 123, Firefox 120 y Safari 17.5 (2024). Probado solo en Chromium.
 - **Desarrollo:** Node.js 26 LTS.
 - **Servicios externos:** GitHub (código y tarea diaria), Cloudflare (web) y Open Data Euskadi, IVAP y Gazteaukera (datos).
 

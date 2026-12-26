@@ -49,6 +49,15 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 - **Error de la fuente:** la ficha `empleo_publico_1796033995779` es de arquitectura en el catálogo y de medicina en su detalle. Se usa el título del catálogo y siempre se enlaza a la fuente.
 - No hay fecha de examen ni listas en las fichas revisadas: quedan fuera de la primera versión.
 
+## Pantalla de plazas
+
+- Lista única por fecha de cierre. Los días que quedan se calculan en el dispositivo, con la fecha de Euskadi: lo que ya ha cerrado desaparece aunque la web no se haya actualizado.
+- Al filtrar hay tres resultados: «encajan», «podrían encajar» (falta un dato o depende de la plaza) y «no encajan», que no se muestran pero se cuentan.
+- Un título superior sirve para plazas que piden menos. Se compara el nivel de estudios, no la carrera concreta: la página pide comprobarlo en la ficha.
+- Las plazas estatales y las del Gobierno Vasco sin destino concreto salen como «podrían encajar» al filtrar por zona.
+- El perfil se guarda en el dispositivo (`localStorage`, clave `deialdi-perfil`). Sin JavaScript se ve la lista completa, sin filtros.
+- Las pruebas usan `tests/datos/convocatorias.json`: convocatorias públicas reales y casos difíciles. La web real usa `datos/convocatorias.json`.
+
 ## Seguridad
 
 - Sin cuentas ni datos personales. El perfil se guarda solo en el dispositivo.
@@ -69,5 +78,5 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 
 Registro para la memoria del concurso.
 
-- **Markel:** idea y problema que resuelve, público, prioridad del móvil, criterio para elegir herramientas y aprobación del plan (2026-12-26).
+- **Markel:** idea y problema que resuelve, público, prioridad del móvil, criterio para elegir herramientas y aprobación del plan (2026-12-26). Acepta mostrar las fichas sin plazo solo si se publicaron en el último año.
 - **Claude Code (IA):** análisis de los datos y las bases, propuesta técnica, este documento y el esquema.

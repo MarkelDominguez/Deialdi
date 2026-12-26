@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { fechaCorta, momento } from '../../src/i18n/fechas';
 import { rutaEnIdioma } from '../../src/i18n/rutas';
-import { IDIOMAS, TEXTOS } from '../../src/i18n/textos';
+import { IDIOMAS, TEXTOS, type Idioma } from '../../src/i18n/textos';
 
 describe('rutaEnIdioma', () => {
   it.each([
@@ -20,10 +21,33 @@ describe('rutaEnIdioma', () => {
 
 describe('TEXTOS', () => {
   it('no deja ningún texto vacío en ningún idioma', () => {
-    for (const idioma of IDIOMAS) {
-      for (const [clave, texto] of Object.entries(TEXTOS[idioma])) {
-        expect(texto.trim(), `${idioma}.${clave}`).not.toBe('');
+    const revisar = (valor: unknown, donde: string): void => {
+      if (typeof valor === 'object' && valor !== null) {
+        for (const [clave, hijo] of Object.entries(valor)) revisar(hijo, `${donde}.${clave}`);
+      } else {
+        const texto = typeof valor === 'function' ? String(valor(2, 3, 4)) : String(valor);
+        expect(texto.trim(), donde).not.toBe('');
+        expect(texto, donde).not.toContain('undefined');
       }
-    }
+    };
+    for (const idioma of IDIOMAS) revisar(TEXTOS[idioma], idioma);
+  });
+
+  it('distingue el último día y el singular', () => {
+    const dias = (idioma: Idioma) =>
+      [0, 1, 2].map((d) => TEXTOS[idioma].quedan(d).replaceAll('\u00a0', ' '));
+    expect(dias('es')).toEqual(['Último día', 'Queda 1 día', 'Quedan 2 días']);
+    expect(dias('eu')).toEqual(['Azken eguna', 'Egun 1 geratzen da', '2 egun geratzen dira']);
+  });
+});
+
+describe('fechas', () => {
+  it('muestra el día correcto en los dos idiomas', () => {
+    expect(fechaCorta('2026-12-30', 'es')).toBe('30 dic');
+    expect(fechaCorta('2026-12-30', 'eu')).toBe('abe. 30');
+  });
+
+  it('muestra el momento con la hora de Euskadi', () => {
+    expect(momento('2026-12-26T23:30:00Z', 'es')).toMatch(/^27 de diciembre de 2026.*0:30$/);
   });
 });

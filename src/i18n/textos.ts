@@ -1,3 +1,5 @@
+import type { NivelEstudios, Zona } from '../datos/tipos.ts';
+
 export const IDIOMAS = ['es', 'eu'] as const;
 export type Idioma = (typeof IDIOMAS)[number];
 
@@ -6,9 +8,57 @@ interface Textos {
   titulo: string;
   descripcion: string;
   presentacion: string;
-  estado: string;
   irAlContenido: string;
   cambiarIdioma: string;
+
+  perfil: string;
+  sinFiltros: string;
+  misEstudios: string;
+  miEuskera: string;
+  dondeBusco: string;
+  sinFiltrar: string;
+  sinAcreditar: string;
+  quitarFiltros: string;
+  soloAqui: string;
+  sinJavascript: string;
+
+  todas: string;
+  encajan: string;
+  encajanNota: string;
+  podrian: string;
+  podrianNota: string;
+  ningunaEncaja: string;
+  convocatorias: (n: number) => string;
+  resumen: (si: number, duda: number, no: number) => string;
+
+  finDePlazo: string;
+  sinFecha: string;
+  plazoSinConfirmar: string;
+  quedan: (dias: number) => string;
+  abre: (fecha: string) => string;
+  plazosDistintos: (fechas: string) => string;
+
+  sinTitulo: string;
+  plazas: (n: number) => string;
+  estudios: string;
+  euskera: string;
+  sinConfirmar: string;
+  requisitosSinConfirmar: string;
+  grupo: (g: string) => string;
+  euskeraExigido: (niveles: string) => string;
+  euskeraSegunPlaza: (niveles: string) => string;
+  euskeraNoExigido: string;
+  euskeraDudoso: (niveles: string) => string;
+  leerRequisitos: string;
+  fichaOficial: (fuente: string) => string;
+  bases: (numero: number, total: number) => string;
+
+  actualizado: (fecha: string) => string;
+  noOficial: string;
+  fuenteDatos: string;
+  licencia: string;
+  nivelesEstudios: Record<NivelEstudios, string>;
+  zonas: Record<Zona, string>;
 }
 
 // El euskera está pendiente de revisión por una persona que lo domine.
@@ -17,18 +67,153 @@ export const TEXTOS: Record<Idioma, Textos> = {
     nombreIdioma: 'Castellano',
     titulo: 'Deialdi: empleo público en Euskadi',
     descripcion: 'Encuentra las plazas de empleo público que encajan contigo en Euskadi.',
-    presentacion: 'Las plazas que encajan con tu titulación, tu euskera y tu zona.',
-    estado: 'Estamos preparando la web. Todavía no hay convocatorias publicadas aquí.',
+    presentacion: 'Empleo público en Euskadi, por fecha de cierre',
     irAlContenido: 'Ir al contenido',
     cambiarIdioma: 'Cambiar de idioma',
+
+    perfil: 'Mi perfil',
+    sinFiltros: 'sin filtros',
+    misEstudios: 'Mis estudios',
+    miEuskera: 'Mi euskera',
+    dondeBusco: 'Dónde busco',
+    sinFiltrar: 'Sin filtrar',
+    sinAcreditar: 'Sin título de euskera',
+    quitarFiltros: 'Quitar filtros',
+    soloAqui: 'Se guarda solo en este dispositivo.',
+    sinJavascript: 'Para filtrar hay que activar JavaScript. La lista completa está debajo.',
+
+    todas: 'Todas las convocatorias',
+    encajan: 'Encajan con tu perfil',
+    encajanNota: 'Comprueba en la ficha si piden una titulación concreta.',
+    podrian: 'Podrían encajar',
+    podrianNota: 'Les falta algún dato, o depende de la plaza que elijas.',
+    ningunaEncaja: 'Ninguna encaja con seguridad. Prueba a quitar algún filtro.',
+    convocatorias: (n) => (n === 1 ? '1 convocatoria' : `${n} convocatorias`),
+    resumen: (si, duda, no) =>
+      `Encajan: ${si}. Podrían encajar: ${duda}. No encajan y no se muestran: ${no}.`,
+
+    finDePlazo: 'Fin de plazo',
+    sinFecha: 'Sin fecha',
+    plazoSinConfirmar: 'Plazo sin confirmar',
+    quedan: (d) =>
+      d === 0 ? 'Último día' : d === 1 ? 'Queda 1\u00a0día' : `Quedan ${d}\u00a0días`,
+    abre: (f) => `Se abre el ${f}`,
+    plazosDistintos: (f) => `Las fuentes dan plazos distintos (${f}). Mostramos el más temprano.`,
+
+    sinTitulo: 'Convocatoria sin título en la fuente',
+    plazas: (n) => (n === 1 ? '1 plaza' : `${n.toLocaleString('es')} plazas`),
+    estudios: 'Estudios',
+    euskera: 'Euskera',
+    sinConfirmar: 'Sin confirmar',
+    requisitosSinConfirmar: 'Estudios y euskera sin confirmar',
+    grupo: (g) => `grupo ${g}`,
+    euskeraExigido: (n) => `${n}, obligatorio`,
+    euskeraSegunPlaza: (n) => `${n}, obligatorio según la plaza`,
+    euskeraNoExigido: 'No es obligatorio',
+    euskeraDudoso: (n) => `${n}, sin confirmar si es obligatorio`,
+    leerRequisitos: 'Leer los requisitos',
+    fichaOficial: (f) => `Ficha en ${f}`,
+    bases: (n, total) => (total === 1 ? 'Bases' : `Bases (${n} de ${total})`),
+
+    actualizado: (f) => `Datos actualizados el ${f}.`,
+    noOficial:
+      'Esta web no es oficial. Antes de apuntarte, comprueba el plazo y los requisitos en las bases.',
+    fuenteDatos: 'Datos de Open Data Euskadi, reordenados por Deialdi',
+    licencia: 'Licencia CC BY 4.0',
+    nivelesEstudios: {
+      basicos: 'Estudios básicos',
+      eso: 'ESO o graduado escolar',
+      'bachiller-fp-media': 'Bachiller o FP de grado medio',
+      'fp-superior': 'FP de grado superior',
+      universitarios: 'Universitarios',
+    },
+    zonas: {
+      araba: 'Araba',
+      bizkaia: 'Bizkaia',
+      gipuzkoa: 'Gipuzkoa',
+      euskadi: 'Euskadi, destino sin concretar',
+      estatal: 'Estatal, destino sin concretar',
+      'sin-confirmar': 'Zona sin confirmar',
+      fuera: 'Fuera de Euskadi',
+    },
   },
   eu: {
     nombreIdioma: 'Euskara',
     titulo: 'Deialdi: enplegu publikoa Euskadin',
     descripcion: 'Aurkitu Euskadin zurekin bat datozen enplegu publikoko plazak.',
-    presentacion: 'Zure titulazioarekin, euskara-mailarekin eta eremuarekin bat datozen plazak.',
-    estado: 'Webgunea prestatzen ari gara. Oraindik ez dago deialdirik argitaratuta hemen.',
+    presentacion: 'Enplegu publikoa Euskadin, itxiera-dataren arabera',
     irAlContenido: 'Joan edukira',
     cambiarIdioma: 'Aldatu hizkuntza',
+
+    perfil: 'Nire profila',
+    sinFiltros: 'iragazkirik gabe',
+    misEstudios: 'Nire ikasketak',
+    miEuskera: 'Nire euskara',
+    dondeBusco: 'Non bilatzen dudan',
+    sinFiltrar: 'Iragazi gabe',
+    sinAcreditar: 'Euskara-titulurik gabe',
+    quitarFiltros: 'Kendu iragazkiak',
+    soloAqui: 'Gailu honetan bakarrik gordetzen da.',
+    sinJavascript: 'Iragazteko, JavaScript aktibatu behar da. Zerrenda osoa behean dago.',
+
+    todas: 'Deialdi guztiak',
+    encajan: 'Zure profilarekin bat datoz',
+    encajanNota: 'Begiratu fitxan titulazio zehatzen bat eskatzen duten.',
+    podrian: 'Bat etor litezke',
+    podrianNota: 'Daturen bat falta zaie, edo aukeratzen duzun plazaren araberakoa da.',
+    ningunaEncaja: 'Ez dago ziur bat datorrenik. Saiatu iragazkiren bat kentzen.',
+    convocatorias: (n) => (n === 1 ? 'Deialdi 1' : `${n} deialdi`),
+    resumen: (si, duda, no) =>
+      `Bat datoz: ${si}. Bat etor litezke: ${duda}. Ez datoz bat, eta ez dira erakusten: ${no}.`,
+
+    finDePlazo: 'Epearen amaiera',
+    sinFecha: 'Datarik ez',
+    plazoSinConfirmar: 'Epea baieztatu gabe',
+    quedan: (d) =>
+      d === 0
+        ? 'Azken eguna'
+        : d === 1
+          ? 'Egun\u00a01 geratzen da'
+          : `${d}\u00a0egun geratzen dira`,
+    abre: (f) => `Irekiera: ${f}`,
+    plazosDistintos: (f) =>
+      `Iturriek epe desberdinak ematen dituzte (${f}). Lehenena erakusten dugu.`,
+
+    sinTitulo: 'Iturrian izenbururik gabeko deialdia',
+    plazas: (n) => (n === 1 ? 'Plaza 1' : `${n.toLocaleString('es')} plaza`),
+    estudios: 'Ikasketak',
+    euskera: 'Euskara',
+    sinConfirmar: 'Baieztatu gabe',
+    requisitosSinConfirmar: 'Ikasketak eta euskara baieztatu gabe',
+    grupo: (g) => `${g} taldea`,
+    euskeraExigido: (n) => `${n}, nahitaezkoa`,
+    euskeraSegunPlaza: (n) => `${n}, nahitaezkoa plazaren arabera`,
+    euskeraNoExigido: 'Ez da nahitaezkoa',
+    euskeraDudoso: (n) => `${n}, nahitaezkoa den baieztatu gabe`,
+    leerRequisitos: 'Irakurri baldintzak',
+    fichaOficial: (f) => `Fitxa: ${f}`,
+    bases: (n, total) => (total === 1 ? 'Oinarriak' : `Oinarriak (${n}/${total})`),
+
+    actualizado: (f) => `Datuen eguneratzea: ${f}.`,
+    noOficial:
+      'Webgune hau ez da ofiziala. Izena eman aurretik, egiaztatu epea eta baldintzak oinarrietan.',
+    fuenteDatos: 'Open Data Euskadiren datuak, Deialdik berrantolatuta',
+    licencia: 'CC BY 4.0 lizentzia',
+    nivelesEstudios: {
+      basicos: 'Oinarrizko ikasketak',
+      eso: 'DBH edo eskola-graduatua',
+      'bachiller-fp-media': 'Batxilergoa edo erdi-mailako LH',
+      'fp-superior': 'Goi-mailako LH',
+      universitarios: 'Unibertsitate-ikasketak',
+    },
+    zonas: {
+      araba: 'Araba',
+      bizkaia: 'Bizkaia',
+      gipuzkoa: 'Gipuzkoa',
+      euskadi: 'Euskadi, lantokia zehaztu gabe',
+      estatal: 'Estatukoa, lantokia zehaztu gabe',
+      'sin-confirmar': 'Eremua baieztatu gabe',
+      fuera: 'Euskaditik kanpo',
+    },
   },
 };

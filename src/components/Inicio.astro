@@ -1,6 +1,10 @@
 ---
-import { TEXTOS, type Idioma } from '../i18n/textos';
+import { cargarConvocatorias } from '../datos/cargar.ts';
+import { ESTUDIOS, EUSKERA, ZONAS } from '../filtro/encaje.ts';
+import { momento } from '../i18n/fechas.ts';
+import { TEXTOS, type Idioma } from '../i18n/textos.ts';
 import Base from '../layouts/Base.astro';
+import Convocatoria from './Convocatoria.astro';
 
 interface Props {
   idioma: Idioma;
@@ -8,9 +12,250 @@ interface Props {
 
 const { idioma } = Astro.props;
 const t = TEXTOS[idioma];
+const { plazas, generado } = cargarConvocatorias();
 ---
 
 <Base idioma={idioma}>
   <h1>{t.presentacion}</h1>
-  <p>{t.estado}</p>
+  <p class="tenue">{t.actualizado(momento(generado, idioma))}</p>
+
+  <div class="columnas">
+    <details class="perfil" id="perfil" open>
+      <summary>
+        <span>
+          <span class="nombre">{t.perfil}</span>
+          <span class="tenue" id="perfil-resumen">
+            {t.sinFiltros}
+          </span>
+        </span>
+      </summary>
+      <noscript>
+        <p>{t.sinJavascript}</p>
+      </noscript>
+      <form id="filtros">
+        <label>
+          {t.misEstudios}
+          <select name="estudios">
+            <option value="">{t.sinFiltrar}</option>
+            {ESTUDIOS.map((e) => (
+              <option value={e}>{t.nivelesEstudios[e]}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t.miEuskera}
+          <select name="euskera">
+            <option value="">{t.sinFiltrar}</option>
+            {EUSKERA.map((e) => (
+              <option value={e}>{e === 'ninguno' ? t.sinAcreditar : e}</option>
+            ))}
+          </select>
+        </label>
+        <fieldset>
+          <legend>{t.dondeBusco}</legend>
+          <div class="zonas">
+            {ZONAS.map((z) => (
+              <label>
+                <input type="checkbox" name="zonas" value={z} />
+                {t.zonas[z]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <button type="reset" hidden>
+          {t.quitarFiltros}
+        </button>
+        <p class="tenue">{t.soloAqui}</p>
+      </form>
+    </details>
+
+    <div class="resultados">
+      <p id="resumen" role="status">
+        {t.convocatorias(plazas.length)}
+      </p>
+      <section aria-labelledby="titulo-si">
+        <h2 id="titulo-si" class="oculto">
+          {t.todas}
+        </h2>
+        <p class="tenue" id="nota-si" hidden>
+          {t.encajanNota}
+        </p>
+        <p id="ninguna" hidden>
+          {t.ningunaEncaja}
+        </p>
+        <ul class="lista" id="lista-si">
+          {plazas.map((plaza) => (
+            <Convocatoria plaza={plaza} idioma={idioma} />
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="titulo-duda" id="seccion-duda" hidden>
+        <h2 id="titulo-duda">{t.podrian}</h2>
+        <p class="tenue">{t.podrianNota}</p>
+        <ul class="lista" id="lista-duda"></ul>
+      </section>
+    </div>
+  </div>
 </Base>
+
+<script>
+  import '../filtro/pantalla.ts';
+</script>
+
+<style>
+  h1 + p {
+    margin-top: 0.5rem;
+  }
+  .tenue {
+    color: var(--tenue);
+    font-size: 0.9375rem;
+  }
+  .columnas {
+    margin-top: 1.5rem;
+  }
+  .perfil {
+    background: var(--panel);
+    border-radius: 0.75rem;
+  }
+  summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -0.15rem;
+    transition: rotate 150ms ease-out;
+  }
+  [open] > summary::after {
+    rotate: 225deg;
+    translate: 0 0.15rem;
+  }
+  .nombre {
+    margin-right: 0.5rem;
+    font-weight: 700;
+  }
+  noscript p {
+    padding: 0 1rem 0.75rem;
+  }
+  form {
+    display: grid;
+    gap: 1rem;
+    padding: 0.25rem 1rem 1rem;
+  }
+  form > label {
+    display: grid;
+    gap: 0.25rem;
+    font-weight: 600;
+  }
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  select,
+  button {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--borde);
+    border-radius: 0.5rem;
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+    font-weight: 400;
+  }
+  button {
+    color: var(--acento);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:active {
+    background: var(--linea);
+  }
+  .zonas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  .zonas label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--acento);
+  }
+  .resultados {
+    margin-top: 1.5rem;
+  }
+  #resumen {
+    font-weight: 600;
+  }
+  section {
+    margin-top: 1.5rem;
+  }
+  #seccion-duda {
+    margin-top: 3rem;
+  }
+  h2 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+  .lista {
+    margin-top: 1rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    select:hover,
+    button:hover {
+      border-color: var(--acento);
+    }
+  }
+  @media (min-width: 56rem) {
+    .columnas {
+      display: grid;
+      grid-template-columns: 18rem minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+    .perfil {
+      position: sticky;
+      top: 1rem;
+    }
+    .resultados {
+      margin-top: 0;
+    }
+    .zonas {
+      display: grid;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary::after {
+      transition: none;
+    }
+  }
+</style>
