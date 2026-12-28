@@ -171,7 +171,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
   eu: {
     nombreIdioma: 'Euskara',
     titulo: 'Deialdi: enplegu publikoa Euskadin',
-    descripcion: 'Aurkitu Euskadin zurekin bat datozen enplegu publikoko plazak.',
+    descripcion: 'Aurkitu zurekin bat datozen enplegu publikoko plazak Euskadin.',
     presentacion: 'Enplegu publikoa Euskadin, itxiera-dataren arabera',
     irAlContenido: 'Joan edukira',
     cambiarIdioma: 'Aldatu hizkuntza',
@@ -191,7 +191,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
 
     todas: 'Deialdi guztiak',
     encajan: 'Zure profilarekin bat datoz',
-    encajanNota: 'Begiratu fitxan titulazio zehatzen bat eskatzen duten.',
+    encajanNota: 'Begiratu fitxan titulazio zehatz bat eskatzen duten.',
     podrian: 'Baliteke bat etortzea',
     podrianNota: 'Daturen bat falta zaie, edo aukeratzen duzun plazaren araberakoa da.',
     ningunaEncaja: 'Ez dago ziurtasunez bat datorren deialdirik. Saiatu iragazkiren bat kentzen.',
@@ -206,7 +206,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
     tituloGuardadas: 'Gordetako plazak',
     guardadas: (n) => (n === 0 ? 'Ez duzu plazarik gordeta.' : `Gordetakoak: ${n}`),
     noSeGuarda:
-      'Zure nabigatzaileak ez du datuak gordetzen uzten. Orria ixtean edo berriz kargatzean, gordetako plazak galduko dituzu.',
+      'Zure nabigatzaileak ez du uzten datuak gordetzen. Orria ixtean edo berriz kargatzean, gordetako plazak galduko dituzu.',
 
     finDePlazo: 'Epearen amaiera',
     plazoCerrado: 'Epea itxita',
