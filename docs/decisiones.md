@@ -100,11 +100,10 @@ Licencias: MIT, Apache 2.0 y MPL 2.0. Permiten este uso.
 ## Pendiente de comprobar
 
 - Las tareas programadas de GitHub solo se ejecutan desde la rama predeterminada, pueden retrasarse y, en repositorios públicos, se desactivan tras 60 días sin actividad. Hay que decidir la rama predeterminada y montar una alerta externa.
-- Traducción al euskera: provisional, la debe revisar una persona que lo domine.
 
 ## Quién aporta qué
 
 Registro para la memoria del concurso.
 
-- **Markel:** idea y problema que resuelve, público, prioridad del móvil, criterio para elegir herramientas y aprobación del plan (2026-12-26). Acepta mostrar las fichas sin plazo solo si se publicaron en el último año. Al revisar la lista detectó que los títulos y las cantidades no coincidían con los enlaces.
-- **Claude Code (IA):** análisis de los datos y las bases, propuesta técnica, este documento y el esquema.
+- **Markel:** idea y problema que resuelve, público, prioridad del móvil, criterio para elegir herramientas y aprobación del plan (2026-12-26). Acepta mostrar las fichas sin plazo solo si se publicaron en el último año. Al revisar la lista detectó que los títulos y las cantidades no coincidían con los enlaces. Revisó y aprobó los textos en euskera, que había redactado la IA (2026-12-28), y eligió «baimena» para «licencia».
+- **Claude Code (IA):** análisis de los datos y las bases, propuesta técnica, código, pruebas, textos en los dos idiomas, este documento y el esquema.

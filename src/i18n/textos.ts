@@ -79,7 +79,7 @@ interface Textos {
   zonas: Record<Zona, string>;
 }
 
-// El euskera está pendiente de revisión por una persona que lo domine.
+// El euskera lo revisó Markel el 2026-12-28. Un texto nuevo o cambiado necesita otra revisión.
 export const TEXTOS: Record<Idioma, Textos> = {
   es: {
     nombreIdioma: 'Castellano',
@@ -242,7 +242,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
     noOficial:
       'Webgune hau ez da ofiziala. Izena eman aurretik, egiaztatu epea eta baldintzak oinarrietan.',
     fuenteDatos: 'Open Data Euskadiren datuak, Deialdik berrantolatuta',
-    licencia: 'CC BY 4.0 lizentzia',
+    licencia: 'CC BY 4.0 baimena',
     nivelesEstudios: {
       basicos: 'Oinarrizko ikasketak',
       eso: 'DBH edo eskola-graduatua',
