@@ -192,12 +192,12 @@ export const TEXTOS: Record<Idioma, Textos> = {
     todas: 'Deialdi guztiak',
     encajan: 'Zure profilarekin bat datoz',
     encajanNota: 'Begiratu fitxan titulazio zehatzen bat eskatzen duten.',
-    podrian: 'Bat etor litezke',
+    podrian: 'Baliteke bat etortzea',
     podrianNota: 'Daturen bat falta zaie, edo aukeratzen duzun plazaren araberakoa da.',
-    ningunaEncaja: 'Ez dago ziur bat datorrenik. Saiatu iragazkiren bat kentzen.',
-    convocatorias: (n) => (n === 1 ? 'Deialdi 1' : `${n} deialdi`),
+    ningunaEncaja: 'Ez dago ziurtasunez bat datorren deialdirik. Saiatu iragazkiren bat kentzen.',
+    convocatorias: (n) => (n === 1 ? 'Deialdi bat' : `${n} deialdi`),
     resumen: (si, duda, no, estatales) =>
-      `Bat datoz: ${si}. Bat etor litezke: ${duda}. ${estatales > 0 ? `Estatukoak, ezkutuan: ${estatales}. ` : ''}Ez datoz bat, eta ez dira erakusten: ${no}.`,
+      `Bat datoz: ${si}. Baliteke bat etortzea: ${duda}. ${estatales > 0 ? `Estatukoak, ezkutuan: ${estatales}. ` : ''}Ez datoz bat, eta ez dira erakusten: ${no}.`,
 
     guardar: 'Gorde',
     guardada: 'Gordeta',
@@ -217,28 +217,28 @@ export const TEXTOS: Record<Idioma, Textos> = {
       d === 0
         ? 'Azken eguna'
         : d === 1
-          ? 'Egun\u00a01 geratzen da'
+          ? 'Egun\u00a0bat geratzen da'
           : `${d}\u00a0egun geratzen dira`,
     abre: (f) => `Irekiera: ${f}`,
     plazosDistintos: (f) =>
-      `Iturriek epe desberdinak ematen dituzte (${f}). Lehenena erakusten dugu.`,
+      `Iturriek epe desberdinak ematen dituzte (${f}). Lehen amaitzen dena erakusten dugu.`,
 
     sinTitulo: 'Izenburua baieztatu gabe',
-    plazas: (n) => (n === 1 ? 'Plaza 1' : `${n.toLocaleString('es')} plaza`),
+    plazas: (n) => (n === 1 ? 'Plaza bat' : `${n.toLocaleString('es')} plaza`),
     estudios: 'Ikasketak',
     euskera: 'Euskara',
     sinConfirmar: 'Baieztatu gabe',
     requisitosSinConfirmar: 'Ikasketak eta euskara baieztatu gabe',
     grupo: (g) => `${g} taldea`,
     euskeraExigido: (n) => `${n}, nahitaezkoa`,
-    euskeraSegunPlaza: (n) => `${n}, nahitaezkoa plazaren arabera`,
+    euskeraSegunPlaza: (n) => `${n}, nahitaezkoa plaza batzuetan`,
     euskeraNoExigido: 'Ez da nahitaezkoa',
     euskeraDudoso: (n) => `${n}, nahitaezkoa den baieztatu gabe`,
     leerRequisitos: 'Irakurri baldintzak',
     fichaOficial: (f) => `Fitxa: ${f}`,
     bases: (n, total) => (total === 1 ? 'Oinarriak' : `Oinarriak (${n}/${total})`),
 
-    actualizado: (f) => `Datuen eguneratzea: ${f}.`,
+    actualizado: (f) => `Datuak eguneratuta: ${f}.`,
     noOficial:
       'Webgune hau ez da ofiziala. Izena eman aurretik, egiaztatu epea eta baldintzak oinarrietan.',
     fuenteDatos: 'Open Data Euskadiren datuak, Deialdik berrantolatuta',

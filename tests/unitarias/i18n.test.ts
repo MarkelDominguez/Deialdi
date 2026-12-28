@@ -46,7 +46,7 @@ describe('TEXTOS', () => {
     const dias = (idioma: Idioma) =>
       [0, 1, 2].map((d) => TEXTOS[idioma].quedan(d).replaceAll('\u00a0', ' '));
     expect(dias('es')).toEqual(['Último día', 'Queda 1 día', 'Quedan 2 días']);
-    expect(dias('eu')).toEqual(['Azken eguna', 'Egun 1 geratzen da', '2 egun geratzen dira']);
+    expect(dias('eu')).toEqual(['Azken eguna', 'Egun bat geratzen da', '2 egun geratzen dira']);
   });
 });
 
